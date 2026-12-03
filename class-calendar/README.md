@@ -1,0 +1,86 @@
+# Class calendar
+
+A turn-and-click calendar for a classroom: "I dag er Mandag / 30. November", or "Today is Monday / 30 November". Children set it each morning by rolling a thumbwheel beside each window. Every roll clicks one word or digit into place, quietly, and the drum turns both ways. The mechanism is closed in, and nothing comes loose.
+
+![The calendar standing on its fins](docs/images/calendar.png)
+
+- **Four modules on a back panel:** the header and the weekday on top, the date and the month below. Each module is a box with its drum behind a window.
+- **Drums with tiles:** each drum is a prism whose faces carry slide-in tiles, each with its word inlaid flush in a second colour. Each weekday has its own colour: Monday green, Tuesday purple, Wednesday orange, Thursday blue, Friday yellow, Saturday pink and Sunday red, lettered in white or charcoal, whichever reads better on it.
+- **Date:** tens and units are two drums on one axle, each with its own thumbwheel. The tens show blank, 1, 2 or 3, so the 5th reads "5.", not "05.".
+- **Wall or table:** two keyholes hang it on a wall. Two fins at the back swing out to stand it on a table, so a push on a thumbwheel can't tip it over. On the wall, the fins fold flat.
+
+## What you need
+
+- The mechanism file and one language file for your printer (below), and PLA in warm white, charcoal and the seven weekday colours.
+- 16 M3 × 12 pan-head screws: 12 hold the modules' back lids, 4 are the fins' pivots.
+- 16 M3 × 10 pan-head screws hold the modules on the back panel.
+- To hang it: two wall screws with heads up to 9 mm across and shanks up to 4 mm.
+
+The screws cut their own thread in the plastic.
+
+## Pick the files
+
+Download the mechanism and one language for your printer and open them in Bambu Studio. The printer, plates and filament are already set. For times and grams, see [`docs/build-summary.md`](docs/build-summary.md).
+
+| Printer | Mechanism | Danish | English |
+|---|---|---|---|
+| A1 mini | [`class-calendar-mechanism-a1-mini.3mf`](https://github.com/edbfi/3d-designs/releases/download/class-calendar-latest/class-calendar-mechanism-a1-mini.3mf) | [`class-calendar-danish-a1-mini.3mf`](https://github.com/edbfi/3d-designs/releases/download/class-calendar-latest/class-calendar-danish-a1-mini.3mf) | [`class-calendar-english-a1-mini.3mf`](https://github.com/edbfi/3d-designs/releases/download/class-calendar-latest/class-calendar-english-a1-mini.3mf) |
+| A2L | [`class-calendar-mechanism-a2l.3mf`](https://github.com/edbfi/3d-designs/releases/download/class-calendar-latest/class-calendar-mechanism-a2l.3mf) | [`class-calendar-danish-a2l.3mf`](https://github.com/edbfi/3d-designs/releases/download/class-calendar-latest/class-calendar-danish-a2l.3mf) | [`class-calendar-english-a2l.3mf`](https://github.com/edbfi/3d-designs/releases/download/class-calendar-latest/class-calendar-english-a2l.3mf) |
+
+Every file uses Bambu PLA Basic, the stock 0.20 mm Standard profile and the textured PEI plate. Nothing needs supports. The A1 mini prints the back panel in four pieces that dovetail together; the A2L prints it whole.
+
+- **Mechanism:** warm white for the housings, lids and spacers, charcoal for the drums, caps, axles, panel and fins. It also holds the tens tiles, which are the same in every language. Plate 1 is the [fit test](#fit-test).
+- **Language:** the header and the weekday, units and month tiles. No plate uses more than four filaments, so each one fits an AMS lite. The weekday tiles are spread over three plates for that reason, grouped by lettering colour.
+
+The back lids carry the springs that make the click, and PETG keeps its spring better than PLA does over the years. If you have PETG in warm white, print the lids in it.
+
+## Fit test
+
+Print it first, in the filament you'll use for the drums.
+
+| Sample | Check | If it's wrong |
+|---|---|---|
+| Tile slice in the core slice | The tile slides into each slot with light friction and doesn't fall out. | `SLOT_CLR` |
+| Axle stub in the core slice | The stub turns freely in the bore without wobbling. | `BORE` |
+
+If anything is wrong, change that setting at the top of [`class-calendar.py`](class-calendar.py) and rebuild (see [Rebuilding](#rebuilding-the-print-files)).
+
+## Assembly
+
+For each of the weekday, date and month modules:
+
+1. **Tiles:** slide each tile into its drum's slot from the cap end, in order. The next day, date or month goes on the face below the current one. Push the cap's key into the core, which locks the tiles in.
+2. **Drum:** slide the axle through the drum (for the date, through both drums, caps facing each other), and drop it into the slots at the back of the housing, thumbwheel through its front slot.
+3. **Lid and spacer:** put the lid on, its tabs down into the axle slots and its noses against the cam rings. Put the spacer on the lid and screw both to the housing with four M3 × 12 screws.
+
+Then:
+
+4. **Panel:** on the A1 mini, slide the four panel pieces together. Lay the panel face down and screw each module and the header on from behind with four M3 × 10 screws each. The modules span the panel's joints and hold it together.
+5. **Fins:** fit each fin between its two ears with an M3 × 12 screw through each ear. Don't overtighten: the fin has to swing.
+
+To set the calendar, roll a thumbwheel's front edge up for the next word, down for the one before.
+
+## Changing the words
+
+The weekday, month, header and date lists are at the top of [`class-calendar.py`](class-calendar.py). A word that doesn't fit its window stops the build with its width. After a change, rebuild.
+
+The click is set by `TONGUE_T` (the spring's thickness) and `CAM_LIFT` (how far it rises between faces). A thicker spring or a higher lift clicks harder.
+
+## Rebuilding the print files
+
+```bash
+../tools/docker/run.sh python3 tools/build.py --jobs 2      # everything; CPUS=2 caps the container lower
+../tools/docker/run.sh python3 tools/build.py --jobs 2 --only 'mechanism-a1-mini$'   # the projects whose name matches
+```
+
+The repo's shared toolchain in [`../tools/docker/`](../tools/docker) pins build123d and Bambu Studio. The script exports every part, slices every plate with the stock Bambu profiles, and refuses to write a project that fails its checks. It writes the projects to `build/release/`. A full build, without `--only`, also writes the STEP export there, and the image and [build summary](docs/build-summary.md) to `docs/`. When a Bambu Studio step fails, its log is in `build/work/<project>/`. Once a change is merged, `../tools/release.sh class-calendar` publishes the [release](https://github.com/edbfi/3d-designs/releases/tag/class-calendar-latest).
+
+To look at the model while changing it, run `cad run class-calendar.py` with [text-to-cad](https://texttocad.dev). It opens the assembled calendar in the CAD Viewer.
+
+The measurements and decisions behind the design are in [`docs/design-notes.md`](docs/design-notes.md).
+
+## MakerWorld and licence
+
+The mechanism and the two languages are separate print profiles of one listing: a set needs the mechanism and one language.
+
+The model, build script and print files are [AGPL-3.0-or-later](../README.md#licence). The lettering uses [Atkinson Hyperlegible](https://www.brailleinstitute.org/freefont/) Bold by the Braille Institute, bundled under the [SIL Open Font License](fonts/OFL-AtkinsonHyperlegible.txt).

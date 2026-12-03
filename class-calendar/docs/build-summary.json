@@ -1,0 +1,1153 @@
+[
+ {
+  "key": "class-calendar-mechanism-a1-mini",
+  "product": "mechanism",
+  "printer": "a1-mini",
+  "printer_label": "Bambu Lab A1 mini",
+  "filaments": [
+   "#ECE8E1",
+   "#3A3D42"
+  ],
+  "plates": [
+   {
+    "plate": 1,
+    "name": "Fit test (print first)",
+    "minutes": 32,
+    "purge_g": 0.0,
+    "grams": {
+     "2": 12.8
+    },
+    "colour_changes": 0,
+    "objects": [
+     "Core slice",
+     "Tile slice",
+     "Axle stub"
+    ],
+    "warning": ""
+   },
+   {
+    "plate": 2,
+    "name": "Housings 1 of 3",
+    "minutes": 216,
+    "purge_g": 0.0,
+    "grams": {
+     "1": 128.5
+    },
+    "colour_changes": 0,
+    "objects": [
+     "Weekday housing"
+    ],
+    "warning": ""
+   },
+   {
+    "plate": 3,
+    "name": "Housings 2 of 3",
+    "minutes": 287,
+    "purge_g": 0.0,
+    "grams": {
+     "1": 168.0
+    },
+    "colour_changes": 0,
+    "objects": [
+     "Date housing"
+    ],
+    "warning": ""
+   },
+   {
+    "plate": 4,
+    "name": "Housings 3 of 3",
+    "minutes": 370,
+    "purge_g": 0.0,
+    "grams": {
+     "1": 230.8
+    },
+    "colour_changes": 0,
+    "objects": [
+     "Month housing"
+    ],
+    "warning": ""
+   },
+   {
+    "plate": 5,
+    "name": "Lids 1 of 3",
+    "minutes": 76,
+    "purge_g": 0.0,
+    "grams": {
+     "1": 39.0
+    },
+    "colour_changes": 0,
+    "objects": [
+     "Weekday lid"
+    ],
+    "warning": ""
+   },
+   {
+    "plate": 6,
+    "name": "Lids 2 of 3",
+    "minutes": 87,
+    "purge_g": 0.0,
+    "grams": {
+     "1": 40.9
+    },
+    "colour_changes": 0,
+    "objects": [
+     "Date lid"
+    ],
+    "warning": ""
+   },
+   {
+    "plate": 7,
+    "name": "Lids 3 of 3",
+    "minutes": 107,
+    "purge_g": 0.0,
+    "grams": {
+     "1": 57.1
+    },
+    "colour_changes": 0,
+    "objects": [
+     "Month lid"
+    ],
+    "warning": ""
+   },
+   {
+    "plate": 8,
+    "name": "Spacers 1 of 3",
+    "minutes": 119,
+    "purge_g": 0.0,
+    "grams": {
+     "1": 75.0
+    },
+    "colour_changes": 0,
+    "objects": [
+     "Weekday spacer"
+    ],
+    "warning": ""
+   },
+   {
+    "plate": 9,
+    "name": "Spacers 2 of 3",
+    "minutes": 69,
+    "purge_g": 0.0,
+    "grams": {
+     "1": 37.1
+    },
+    "colour_changes": 0,
+    "objects": [
+     "Date spacer"
+    ],
+    "warning": ""
+   },
+   {
+    "plate": 10,
+    "name": "Spacers 3 of 3",
+    "minutes": 45,
+    "purge_g": 0.0,
+    "grams": {
+     "1": 21.8
+    },
+    "colour_changes": 0,
+    "objects": [
+     "Month spacer"
+    ],
+    "warning": ""
+   },
+   {
+    "plate": 11,
+    "name": "Drums 1 of 7",
+    "minutes": 215,
+    "purge_g": 0.0,
+    "grams": {
+     "2": 106.1
+    },
+    "colour_changes": 0,
+    "objects": [
+     "Weekday drum"
+    ],
+    "warning": ""
+   },
+   {
+    "plate": 12,
+    "name": "Drums 2 of 7",
+    "minutes": 129,
+    "purge_g": 0.0,
+    "grams": {
+     "2": 75.3
+    },
+    "colour_changes": 0,
+    "objects": [
+     "Tens drum"
+    ],
+    "warning": ""
+   },
+   {
+    "plate": 13,
+    "name": "Drums 3 of 7",
+    "minutes": 137,
+    "purge_g": 0.0,
+    "grams": {
+     "2": 77.5
+    },
+    "colour_changes": 0,
+    "objects": [
+     "Units drum"
+    ],
+    "warning": ""
+   },
+   {
+    "plate": 14,
+    "name": "Drums 4 of 7",
+    "minutes": 375,
+    "purge_g": 0.0,
+    "grams": {
+     "2": 198.3
+    },
+    "colour_changes": 0,
+    "objects": [
+     "Month drum"
+    ],
+    "warning": ""
+   },
+   {
+    "plate": 15,
+    "name": "Drums 5 of 7",
+    "minutes": 40,
+    "purge_g": 0.0,
+    "grams": {
+     "2": 24.1
+    },
+    "colour_changes": 0,
+    "objects": [
+     "Weekday cap",
+     "Tens cap"
+    ],
+    "warning": ""
+   },
+   {
+    "plate": 16,
+    "name": "Drums 6 of 7",
+    "minutes": 29,
+    "purge_g": 0.0,
+    "grams": {
+     "2": 16.7
+    },
+    "colour_changes": 0,
+    "objects": [
+     "Units cap"
+    ],
+    "warning": ""
+   },
+   {
+    "plate": 17,
+    "name": "Drums 7 of 7",
+    "minutes": 60,
+    "purge_g": 0.0,
+    "grams": {
+     "2": 37.8
+    },
+    "colour_changes": 0,
+    "objects": [
+     "Month cap",
+     "Weekday axle",
+     "Date axle",
+     "Month axle"
+    ],
+    "warning": ""
+   },
+   {
+    "plate": 18,
+    "name": "Back panel and fins 1 of 5",
+    "minutes": 74,
+    "purge_g": 0.0,
+    "grams": {
+     "2": 53.3
+    },
+    "colour_changes": 0,
+    "objects": [
+     "Back panel lower left"
+    ],
+    "warning": ""
+   },
+   {
+    "plate": 19,
+    "name": "Back panel and fins 2 of 5",
+    "minutes": 73,
+    "purge_g": 0.0,
+    "grams": {
+     "2": 53.8
+    },
+    "colour_changes": 0,
+    "objects": [
+     "Back panel lower right"
+    ],
+    "warning": ""
+   },
+   {
+    "plate": 20,
+    "name": "Back panel and fins 3 of 5",
+    "minutes": 78,
+    "purge_g": 0.0,
+    "grams": {
+     "2": 53.1
+    },
+    "colour_changes": 0,
+    "objects": [
+     "Back panel upper left"
+    ],
+    "warning": ""
+   },
+   {
+    "plate": 21,
+    "name": "Back panel and fins 4 of 5",
+    "minutes": 74,
+    "purge_g": 0.0,
+    "grams": {
+     "2": 53.3
+    },
+    "colour_changes": 0,
+    "objects": [
+     "Back panel upper right"
+    ],
+    "warning": ""
+   },
+   {
+    "plate": 22,
+    "name": "Back panel and fins 5 of 5",
+    "minutes": 34,
+    "purge_g": 0.0,
+    "grams": {
+     "2": 20.7
+    },
+    "colour_changes": 0,
+    "objects": [
+     "Stand fin",
+     "Stand fin"
+    ],
+    "warning": ""
+   },
+   {
+    "plate": 23,
+    "name": "Tens tiles",
+    "minutes": 60,
+    "purge_g": 1.3,
+    "grams": {
+     "1": 26.0,
+     "2": 0.6
+    },
+    "colour_changes": 4,
+    "objects": [
+     "Tens blank",
+     "Tens 1",
+     "Tens 2",
+     "Tens 3",
+     "Tens blank",
+     "Tens 1",
+     "Tens 2",
+     "Tens 3"
+    ],
+    "warning": ""
+   }
+  ],
+  "file": "class-calendar-mechanism-a1-mini.3mf"
+ },
+ {
+  "key": "class-calendar-danish-a1-mini",
+  "product": "danish",
+  "printer": "a1-mini",
+  "printer_label": "Bambu Lab A1 mini",
+  "filaments": [
+   "#ECE8E1",
+   "#3A3D42",
+   "#2E9E4F",
+   "#7B4FA6",
+   "#F07D1A",
+   "#2F6DB5",
+   "#F4D21F",
+   "#E86FA0",
+   "#D23A33"
+  ],
+  "plates": [
+   {
+    "plate": 1,
+    "name": "Header",
+    "minutes": 247,
+    "purge_g": 1.2,
+    "grams": {
+     "1": 160.8,
+     "2": 0.7
+    },
+    "colour_changes": 3,
+    "objects": [
+     "Header"
+    ],
+    "warning": ""
+   },
+   {
+    "plate": 2,
+    "name": "Weekday tiles 1 of 3",
+    "minutes": 140,
+    "purge_g": 12.1,
+    "grams": {
+     "2": 1.8,
+     "3": 12.0,
+     "5": 14.9,
+     "7": 13.0
+    },
+    "colour_changes": 45,
+    "objects": [
+     "Weekday Mandag",
+     "Weekday Onsdag",
+     "Weekday Fredag"
+    ],
+    "warning": ""
+   },
+   {
+    "plate": 3,
+    "name": "Weekday tiles 2 of 3",
+    "minutes": 133,
+    "purge_g": 8.7,
+    "grams": {
+     "1": 2.0,
+     "4": 13.2,
+     "6": 11.2,
+     "9": 11.9
+    },
+    "colour_changes": 45,
+    "objects": [
+     "Weekday Tirsdag",
+     "Weekday Torsdag",
+     "Weekday S\u00f8ndag"
+    ],
+    "warning": ""
+   },
+   {
+    "plate": 4,
+    "name": "Weekday tiles 3 of 3",
+    "minutes": 31,
+    "purge_g": 1.0,
+    "grams": {
+     "2": 0.8,
+     "8": 10.2
+    },
+    "colour_changes": 3,
+    "objects": [
+     "Weekday L\u00f8rdag"
+    ],
+    "warning": ""
+   },
+   {
+    "plate": 5,
+    "name": "Date and month tiles 1 of 5",
+    "minutes": 69,
+    "purge_g": 1.2,
+    "grams": {
+     "1": 28.2,
+     "2": 1.1
+    },
+    "colour_changes": 3,
+    "objects": [
+     "Units 0.",
+     "Units 1.",
+     "Units 2.",
+     "Units 3.",
+     "Units 4.",
+     "Units 5.",
+     "Units 6.",
+     "Units 7.",
+     "Units 8.",
+     "Units 9."
+    ],
+    "warning": ""
+   },
+   {
+    "plate": 6,
+    "name": "Date and month tiles 2 of 5",
+    "minutes": 70,
+    "purge_g": 1.2,
+    "grams": {
+     "1": 29.8,
+     "2": 1.4
+    },
+    "colour_changes": 3,
+    "objects": [
+     "Month Januar",
+     "Month Februar",
+     "Month Marts"
+    ],
+    "warning": ""
+   },
+   {
+    "plate": 7,
+    "name": "Date and month tiles 3 of 5",
+    "minutes": 68,
+    "purge_g": 1.2,
+    "grams": {
+     "1": 30.1,
+     "2": 1.1
+    },
+    "colour_changes": 3,
+    "objects": [
+     "Month April",
+     "Month Maj",
+     "Month Juni"
+    ],
+    "warning": ""
+   },
+   {
+    "plate": 8,
+    "name": "Date and month tiles 4 of 5",
+    "minutes": 71,
+    "purge_g": 1.2,
+    "grams": {
+     "1": 29.6,
+     "2": 1.5
+    },
+    "colour_changes": 3,
+    "objects": [
+     "Month Juli",
+     "Month August",
+     "Month September"
+    ],
+    "warning": ""
+   },
+   {
+    "plate": 9,
+    "name": "Date and month tiles 5 of 5",
+    "minutes": 73,
+    "purge_g": 1.2,
+    "grams": {
+     "1": 29.3,
+     "2": 1.9
+    },
+    "colour_changes": 3,
+    "objects": [
+     "Month Oktober",
+     "Month November",
+     "Month December"
+    ],
+    "warning": ""
+   }
+  ],
+  "file": "class-calendar-danish-a1-mini.3mf"
+ },
+ {
+  "key": "class-calendar-english-a1-mini",
+  "product": "english",
+  "printer": "a1-mini",
+  "printer_label": "Bambu Lab A1 mini",
+  "filaments": [
+   "#ECE8E1",
+   "#3A3D42",
+   "#2E9E4F",
+   "#7B4FA6",
+   "#F07D1A",
+   "#2F6DB5",
+   "#F4D21F",
+   "#E86FA0",
+   "#D23A33"
+  ],
+  "plates": [
+   {
+    "plate": 1,
+    "name": "Header",
+    "minutes": 242,
+    "purge_g": 1.2,
+    "grams": {
+     "1": 160.7,
+     "2": 0.7
+    },
+    "colour_changes": 3,
+    "objects": [
+     "Header"
+    ],
+    "warning": ""
+   },
+   {
+    "plate": 2,
+    "name": "Weekday tiles 1 of 3",
+    "minutes": 141,
+    "purge_g": 12.5,
+    "grams": {
+     "2": 2.0,
+     "3": 12.1,
+     "5": 14.6,
+     "7": 13.5
+    },
+    "colour_changes": 45,
+    "objects": [
+     "Weekday Monday",
+     "Weekday Wednesday",
+     "Weekday Friday"
+    ],
+    "warning": ""
+   },
+   {
+    "plate": 3,
+    "name": "Weekday tiles 2 of 3",
+    "minutes": 134,
+    "purge_g": 8.8,
+    "grams": {
+     "1": 2.1,
+     "4": 13.1,
+     "6": 11.3,
+     "9": 12.0
+    },
+    "colour_changes": 45,
+    "objects": [
+     "Weekday Tuesday",
+     "Weekday Thursday",
+     "Weekday Sunday"
+    ],
+    "warning": ""
+   },
+   {
+    "plate": 4,
+    "name": "Weekday tiles 3 of 3",
+    "minutes": 32,
+    "purge_g": 1.0,
+    "grams": {
+     "2": 0.8,
+     "8": 10.1
+    },
+    "colour_changes": 3,
+    "objects": [
+     "Weekday Saturday"
+    ],
+    "warning": ""
+   },
+   {
+    "plate": 5,
+    "name": "Date and month tiles 1 of 5",
+    "minutes": 68,
+    "purge_g": 1.2,
+    "grams": {
+     "1": 28.3,
+     "2": 1.0
+    },
+    "colour_changes": 3,
+    "objects": [
+     "Units 0",
+     "Units 1",
+     "Units 2",
+     "Units 3",
+     "Units 4",
+     "Units 5",
+     "Units 6",
+     "Units 7",
+     "Units 8",
+     "Units 9"
+    ],
+    "warning": ""
+   },
+   {
+    "plate": 6,
+    "name": "Date and month tiles 2 of 5",
+    "minutes": 71,
+    "purge_g": 1.2,
+    "grams": {
+     "1": 29.6,
+     "2": 1.5
+    },
+    "colour_changes": 3,
+    "objects": [
+     "Month January",
+     "Month February",
+     "Month March"
+    ],
+    "warning": ""
+   },
+   {
+    "plate": 7,
+    "name": "Date and month tiles 3 of 5",
+    "minutes": 68,
+    "purge_g": 1.2,
+    "grams": {
+     "1": 30.1,
+     "2": 1.1
+    },
+    "colour_changes": 3,
+    "objects": [
+     "Month April",
+     "Month May",
+     "Month June"
+    ],
+    "warning": ""
+   },
+   {
+    "plate": 8,
+    "name": "Date and month tiles 4 of 5",
+    "minutes": 71,
+    "purge_g": 1.2,
+    "grams": {
+     "1": 29.6,
+     "2": 1.5
+    },
+    "colour_changes": 3,
+    "objects": [
+     "Month July",
+     "Month August",
+     "Month September"
+    ],
+    "warning": ""
+   },
+   {
+    "plate": 9,
+    "name": "Date and month tiles 5 of 5",
+    "minutes": 73,
+    "purge_g": 1.2,
+    "grams": {
+     "1": 29.3,
+     "2": 1.8
+    },
+    "colour_changes": 3,
+    "objects": [
+     "Month October",
+     "Month November",
+     "Month December"
+    ],
+    "warning": ""
+   }
+  ],
+  "file": "class-calendar-english-a1-mini.3mf"
+ },
+ {
+  "key": "class-calendar-mechanism-a2l",
+  "product": "mechanism",
+  "printer": "a2l",
+  "printer_label": "Bambu Lab A2L",
+  "filaments": [
+   "#ECE8E1",
+   "#3A3D42"
+  ],
+  "plates": [
+   {
+    "plate": 1,
+    "name": "Fit test (print first)",
+    "minutes": 32,
+    "purge_g": 0.0,
+    "grams": {
+     "2": 12.7
+    },
+    "colour_changes": 0,
+    "objects": [
+     "Core slice",
+     "Tile slice",
+     "Axle stub"
+    ],
+    "warning": ""
+   },
+   {
+    "plate": 2,
+    "name": "Housings",
+    "minutes": 884,
+    "purge_g": 0.0,
+    "grams": {
+     "1": 527.1
+    },
+    "colour_changes": 0,
+    "objects": [
+     "Weekday housing",
+     "Date housing",
+     "Month housing"
+    ],
+    "warning": ""
+   },
+   {
+    "plate": 3,
+    "name": "Lids",
+    "minutes": 216,
+    "purge_g": 0.0,
+    "grams": {
+     "1": 136.6
+    },
+    "colour_changes": 0,
+    "objects": [
+     "Weekday lid",
+     "Date lid",
+     "Month lid"
+    ],
+    "warning": ""
+   },
+   {
+    "plate": 4,
+    "name": "Spacers",
+    "minutes": 223,
+    "purge_g": 0.0,
+    "grams": {
+     "1": 133.6
+    },
+    "colour_changes": 0,
+    "objects": [
+     "Weekday spacer",
+     "Date spacer",
+     "Month spacer"
+    ],
+    "warning": ""
+   },
+   {
+    "plate": 5,
+    "name": "Drums 1 of 2",
+    "minutes": 904,
+    "purge_g": 0.0,
+    "grams": {
+     "2": 464.2
+    },
+    "colour_changes": 0,
+    "objects": [
+     "Weekday drum",
+     "Tens drum",
+     "Units drum",
+     "Month drum",
+     "Weekday cap"
+    ],
+    "warning": ""
+   },
+   {
+    "plate": 6,
+    "name": "Drums 2 of 2",
+    "minutes": 105,
+    "purge_g": 0.0,
+    "grams": {
+     "2": 70.9
+    },
+    "colour_changes": 0,
+    "objects": [
+     "Tens cap",
+     "Units cap",
+     "Month cap",
+     "Weekday axle",
+     "Date axle",
+     "Month axle"
+    ],
+    "warning": ""
+   },
+   {
+    "plate": 7,
+    "name": "Back panel and fins 1 of 2",
+    "minutes": 248,
+    "purge_g": 0.0,
+    "grams": {
+     "2": 208.9
+    },
+    "colour_changes": 0,
+    "objects": [
+     "Back panel"
+    ],
+    "warning": ""
+   },
+   {
+    "plate": 8,
+    "name": "Back panel and fins 2 of 2",
+    "minutes": 35,
+    "purge_g": 0.0,
+    "grams": {
+     "2": 20.6
+    },
+    "colour_changes": 0,
+    "objects": [
+     "Stand fin",
+     "Stand fin"
+    ],
+    "warning": ""
+   },
+   {
+    "plate": 9,
+    "name": "Tens tiles",
+    "minutes": 59,
+    "purge_g": 1.3,
+    "grams": {
+     "1": 25.9,
+     "2": 0.6
+    },
+    "colour_changes": 4,
+    "objects": [
+     "Tens blank",
+     "Tens 1",
+     "Tens 2",
+     "Tens 3",
+     "Tens blank",
+     "Tens 1",
+     "Tens 2",
+     "Tens 3"
+    ],
+    "warning": ""
+   }
+  ],
+  "file": "class-calendar-mechanism-a2l.3mf"
+ },
+ {
+  "key": "class-calendar-danish-a2l",
+  "product": "danish",
+  "printer": "a2l",
+  "printer_label": "Bambu Lab A2L",
+  "filaments": [
+   "#ECE8E1",
+   "#3A3D42",
+   "#2E9E4F",
+   "#7B4FA6",
+   "#F07D1A",
+   "#2F6DB5",
+   "#F4D21F",
+   "#E86FA0",
+   "#D23A33"
+  ],
+  "plates": [
+   {
+    "plate": 1,
+    "name": "Header",
+    "minutes": 243,
+    "purge_g": 1.2,
+    "grams": {
+     "1": 160.7,
+     "2": 0.6
+    },
+    "colour_changes": 3,
+    "objects": [
+     "Header"
+    ],
+    "warning": ""
+   },
+   {
+    "plate": 2,
+    "name": "Weekday tiles 1 of 3",
+    "minutes": 120,
+    "purge_g": 12.5,
+    "grams": {
+     "2": 1.8,
+     "3": 12.0,
+     "5": 14.8,
+     "7": 13.4
+    },
+    "colour_changes": 45,
+    "objects": [
+     "Weekday Mandag",
+     "Weekday Onsdag",
+     "Weekday Fredag"
+    ],
+    "warning": ""
+   },
+   {
+    "plate": 3,
+    "name": "Weekday tiles 2 of 3",
+    "minutes": 115,
+    "purge_g": 8.7,
+    "grams": {
+     "1": 2.0,
+     "4": 13.2,
+     "6": 11.3,
+     "9": 11.7
+    },
+    "colour_changes": 45,
+    "objects": [
+     "Weekday Tirsdag",
+     "Weekday Torsdag",
+     "Weekday S\u00f8ndag"
+    ],
+    "warning": ""
+   },
+   {
+    "plate": 4,
+    "name": "Weekday tiles 3 of 3",
+    "minutes": 30,
+    "purge_g": 1.0,
+    "grams": {
+     "2": 0.7,
+     "8": 10.2
+    },
+    "colour_changes": 3,
+    "objects": [
+     "Weekday L\u00f8rdag"
+    ],
+    "warning": ""
+   },
+   {
+    "plate": 5,
+    "name": "Date and month tiles 1 of 2",
+    "minutes": 282,
+    "purge_g": 1.2,
+    "grams": {
+     "1": 133.5,
+     "2": 5.1
+    },
+    "colour_changes": 3,
+    "objects": [
+     "Units 0.",
+     "Units 1.",
+     "Units 2.",
+     "Units 3.",
+     "Units 4.",
+     "Units 5.",
+     "Units 6.",
+     "Units 7.",
+     "Units 8.",
+     "Units 9.",
+     "Month Januar",
+     "Month Februar",
+     "Month Marts",
+     "Month April",
+     "Month Maj",
+     "Month Juni",
+     "Month Juli",
+     "Month August",
+     "Month September",
+     "Month Oktober",
+     "Month November"
+    ],
+    "warning": ""
+   },
+   {
+    "plate": 6,
+    "name": "Date and month tiles 2 of 2",
+    "minutes": 31,
+    "purge_g": 1.2,
+    "grams": {
+     "1": 10.4,
+     "2": 0.8
+    },
+    "colour_changes": 3,
+    "objects": [
+     "Month December"
+    ],
+    "warning": ""
+   }
+  ],
+  "file": "class-calendar-danish-a2l.3mf"
+ },
+ {
+  "key": "class-calendar-english-a2l",
+  "product": "english",
+  "printer": "a2l",
+  "printer_label": "Bambu Lab A2L",
+  "filaments": [
+   "#ECE8E1",
+   "#3A3D42",
+   "#2E9E4F",
+   "#7B4FA6",
+   "#F07D1A",
+   "#2F6DB5",
+   "#F4D21F",
+   "#E86FA0",
+   "#D23A33"
+  ],
+  "plates": [
+   {
+    "plate": 1,
+    "name": "Header",
+    "minutes": 243,
+    "purge_g": 1.2,
+    "grams": {
+     "1": 160.7,
+     "2": 0.7
+    },
+    "colour_changes": 3,
+    "objects": [
+     "Header"
+    ],
+    "warning": ""
+   },
+   {
+    "plate": 2,
+    "name": "Weekday tiles 1 of 3",
+    "minutes": 121,
+    "purge_g": 12.5,
+    "grams": {
+     "2": 1.9,
+     "3": 12.1,
+     "5": 14.6,
+     "7": 13.4
+    },
+    "colour_changes": 45,
+    "objects": [
+     "Weekday Monday",
+     "Weekday Wednesday",
+     "Weekday Friday"
+    ],
+    "warning": ""
+   },
+   {
+    "plate": 3,
+    "name": "Weekday tiles 2 of 3",
+    "minutes": 116,
+    "purge_g": 8.7,
+    "grams": {
+     "1": 2.0,
+     "4": 13.3,
+     "6": 10.9,
+     "9": 12.0
+    },
+    "colour_changes": 45,
+    "objects": [
+     "Weekday Tuesday",
+     "Weekday Thursday",
+     "Weekday Sunday"
+    ],
+    "warning": ""
+   },
+   {
+    "plate": 4,
+    "name": "Weekday tiles 3 of 3",
+    "minutes": 31,
+    "purge_g": 1.0,
+    "grams": {
+     "2": 0.8,
+     "8": 10.1
+    },
+    "colour_changes": 3,
+    "objects": [
+     "Weekday Saturday"
+    ],
+    "warning": ""
+   },
+   {
+    "plate": 5,
+    "name": "Date and month tiles 1 of 2",
+    "minutes": 282,
+    "purge_g": 1.2,
+    "grams": {
+     "1": 133.5,
+     "2": 5.2
+    },
+    "colour_changes": 3,
+    "objects": [
+     "Units 0",
+     "Units 1",
+     "Units 2",
+     "Units 3",
+     "Units 4",
+     "Units 5",
+     "Units 6",
+     "Units 7",
+     "Units 8",
+     "Units 9",
+     "Month January",
+     "Month February",
+     "Month March",
+     "Month April",
+     "Month May",
+     "Month June",
+     "Month July",
+     "Month August",
+     "Month September",
+     "Month October",
+     "Month November"
+    ],
+    "warning": ""
+   },
+   {
+    "plate": 6,
+    "name": "Date and month tiles 2 of 2",
+    "minutes": 31,
+    "purge_g": 1.2,
+    "grams": {
+     "1": 10.4,
+     "2": 0.8
+    },
+    "colour_changes": 3,
+    "objects": [
+     "Month December"
+    ],
+    "warning": ""
+   }
+  ],
+  "file": "class-calendar-english-a2l.3mf"
+ }
+]
