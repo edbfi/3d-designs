@@ -39,8 +39,7 @@ Each design has one source in one toolchain. Never keep the same geometry in two
 - Claude Code gets the text-to-cad skills from its project plugin. For Codex, restore them from
   the repo root with `bunx skills install --agent codex --frozen-lockfile`. Both use the
   [text-to-cad CLI](https://github.com/earthtojake/text-to-cad/blob/main/docs/install.md).
-  `cad doctor --check` reports its setup, and `cad update --dry-run` previews updates to the
-  machine's runtime and agent plugins.
+  `cad doctor --check` reports its setup.
 - The `openscad` server is configured for Claude Code, Codex and OpenCode. Trust the repo in
   Codex to load `.codex/config.toml`. If an agent lacks a tool it needs, say so and keep the
   design's toolchain.

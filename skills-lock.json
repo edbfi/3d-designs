@@ -1,21 +1,21 @@
 {
-  "version": 2,
   "skills": {
     "cad": {
-      "source": "earthtojake/text-to-cad",
-      "ref": "v0.11.11",
-      "commit": "f34aeafc99cf3b0b51e2f71caaffd7579756b887",
-      "sourceType": "github",
+      "commit": "5b6f37afd5619b95b931b6967fa02f90900dc17b",
+      "computedHash": "10165681b760c3c144f58506562ef7b10e4092950003e0e4a4a2124bd00e4f19",
+      "ref": "v0.11.22",
       "skillPath": "skills/cad/SKILL.md",
-      "computedHash": "d401611a5ac67261064403c9bd96404621c3617175295fb904f64e3f59c6df67"
+      "source": "earthtojake/text-to-cad",
+      "sourceType": "github"
     },
     "engineering-drawing": {
-      "source": "earthtojake/text-to-cad",
-      "ref": "v0.11.11",
-      "commit": "f34aeafc99cf3b0b51e2f71caaffd7579756b887",
-      "sourceType": "github",
+      "commit": "5b6f37afd5619b95b931b6967fa02f90900dc17b",
+      "computedHash": "d48a51ec02d5309df74f7d990c2009dbc3fa5603c2559224204293908234b5de",
+      "ref": "v0.11.22",
       "skillPath": "skills/engineering-drawing/SKILL.md",
-      "computedHash": "66806f40ebb5a229be1e8416fb8b75f5362d179c2289a559f226689440b77618"
+      "source": "earthtojake/text-to-cad",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }
