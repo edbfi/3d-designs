@@ -1,11 +1,11 @@
 # Class calendar
 
-A turn-and-click calendar for a classroom: "I dag er mandag / 30. november", or "Today is Monday / 30 November". Children set it each morning by rolling a thumbwheel beside each window. Every roll clicks one word or digit into place, quietly, and the drum turns both ways. The mechanism is closed in, and nothing comes loose.
+A turn-and-click calendar for a classroom: "I dag er Mandag / 30. November", or "Today is Monday / 30 November". Children set it each morning by rolling a thumbwheel beside each window. Every roll clicks one word or digit into place, quietly, and the drum turns both ways. The mechanism is closed in, and nothing comes loose.
 
 ![The calendar standing on its fins](docs/images/calendar.png)
 
 - **Four modules on a back panel:** the header and the weekday on top, the date and the month below. Each module is a box with its drum behind a window.
-- **Drums with tiles:** each drum is a prism whose faces carry slide-in tiles, each with its word inlaid flush in a second colour. The weekday tiles use the weekday colours many Danish classes know: Monday green, Tuesday purple, Wednesday orange, Thursday blue, Friday yellow, Saturday pink and Sunday red.
+- **Drums with tiles:** each drum is a prism whose faces carry slide-in tiles, each with its word inlaid flush in a second colour. Each weekday has its own colour: Monday green, Tuesday purple, Wednesday orange, Thursday blue, Friday yellow, Saturday pink and Sunday red, lettered in white or charcoal, whichever reads better on it.
 - **Date:** tens and units are two drums on one axle, each with its own thumbwheel. The tens show blank, 1, 2 or 3, so the 5th reads "5.", not "05.".
 - **Wall or table:** two keyholes hang it on a wall. Two fins at the back swing out to stand it on a table, so a push on a thumbwheel can't tip it over. On the wall, the fins fold flat.
 
@@ -30,7 +30,7 @@ Download the mechanism and one language for your printer and open them in Bambu 
 Every file uses Bambu PLA Basic, the stock 0.20 mm Standard profile and the textured PEI plate. Nothing needs supports. The A1 mini prints the back panel in four pieces that dovetail together; the A2L prints it whole.
 
 - **Mechanism:** warm white for the housings, lids and spacers, charcoal for the drums, caps, axles, panel and fins. It also holds the tens tiles, which are the same in every language. Plate 1 is the [fit test](#fit-test).
-- **Language:** the header and the weekday, units and month tiles. No plate uses more than four filaments, so each one fits an AMS lite. The weekday tiles are spread over three plates for that reason.
+- **Language:** the header and the weekday, units and month tiles. No plate uses more than four filaments, so each one fits an AMS lite. The weekday tiles are spread over three plates for that reason, grouped by lettering colour.
 
 The back lids carry the springs that make the click, and PETG keeps its spring better than PLA does over the years. If you have PETG in warm white, print the lids in it.
 
@@ -70,10 +70,10 @@ The click is set by `TONGUE_T` (the spring's thickness) and `CAM_LIFT` (how far 
 
 ```bash
 ../tools/docker/run.sh python3 tools/build.py --jobs 2      # everything; CPUS=2 caps the container lower
-../tools/docker/run.sh python3 tools/build.py --jobs 2 --only a1-mini
+../tools/docker/run.sh python3 tools/build.py --jobs 2 --only 'mechanism-a1-mini$'   # the projects whose name matches
 ```
 
-The repo's shared toolchain in [`../tools/docker/`](../tools/docker) pins build123d and Bambu Studio. The script exports every part, slices every plate with the stock Bambu profiles, and refuses to write a project that fails its checks. It writes the projects and the STEP export to `build/release/`, and the image and [build summary](docs/build-summary.md) to `docs/`. When a Bambu Studio step fails, its log is in `build/work/<project>/`. Once a change is merged, `../tools/release.sh class-calendar` publishes the [release](https://github.com/edbfi/3d-designs/releases/tag/class-calendar-latest).
+The repo's shared toolchain in [`../tools/docker/`](../tools/docker) pins build123d and Bambu Studio. The script exports every part, slices every plate with the stock Bambu profiles, and refuses to write a project that fails its checks. It writes the projects to `build/release/`. A full build, without `--only`, also writes the STEP export there, and the image and [build summary](docs/build-summary.md) to `docs/`. When a Bambu Studio step fails, its log is in `build/work/<project>/`. Once a change is merged, `../tools/release.sh class-calendar` publishes the [release](https://github.com/edbfi/3d-designs/releases/tag/class-calendar-latest).
 
 To look at the model while changing it, run `cad run class-calendar.py` with [text-to-cad](https://texttocad.dev). It opens the assembled calendar in the CAD Viewer.
 

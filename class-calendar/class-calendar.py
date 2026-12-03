@@ -26,13 +26,13 @@ FONT = HERE / "fonts" / "AtkinsonHyperlegible-Bold.ttf"
 # all the lettering; the weekday tiles add their seven colours.
 WHITE = "#ECE8E1"  # warm white: housings, lids, spacers, light lettering, date and month tiles
 CHARCOAL = "#3A3D42"  # drums, caps, axles, back panel, stand, dark lettering
-WEEKDAY_COLOURS = [  # the weekday colours many Danish classes use, with lettering that reads on each
-    ("#2E9E4F", WHITE),  # Monday: green
+WEEKDAY_COLOURS = [  # one colour per weekday, each with whichever lettering contrasts more on it
+    ("#2E9E4F", CHARCOAL),  # Monday: green
     ("#7B4FA6", WHITE),  # Tuesday: purple
-    ("#F07D1A", WHITE),  # Wednesday: orange
+    ("#F07D1A", CHARCOAL),  # Wednesday: orange
     ("#2F6DB5", WHITE),  # Thursday: blue
     ("#F4D21F", CHARCOAL),  # Friday: yellow
-    ("#E86FA0", WHITE),  # Saturday: pink
+    ("#E86FA0", CHARCOAL),  # Saturday: pink
     ("#D23A33", WHITE),  # Sunday: red
 ]
 PLAIN = (WHITE, CHARCOAL)  # date and month tiles
@@ -141,6 +141,7 @@ FIN_X = BORDER + 20  # pivot in from the panel's side edge, clear of the module 
 FIN_Y = 12.0  # fin's lower edge at the pivot, above the table
 FIN_TOE = 1.0  # toe above the table: it catches the calendar almost at once if it tips back
 FIN_TAIL = FIN_GAP + FIN_T / 2  # fin beyond the pivot: it meets the panel when the fin is square to it
+TAIL_RELIEF = 0.5  # the tail's panel-side half is this much shorter, so only its middle meets the panel
 EAR_H = 7.0  # hinge ears above and below each fin
 EAR_W = 10.0
 EAR_CLR = 0.5
@@ -674,7 +675,12 @@ def panel(layout):
     # Bumpers keep the panel square to the wall over the folded fins. Like the hinge ears, they
     # must keep clear of the screw heads.
     bumper_r = 7.0
-    bumpers = [(w / 2 - 60, h - 30), (w / 2 + 60, h - 30), (w / 2 - 40, 25), (w / 2 + 40, 25)]
+    bumpers = [(w / 2 - 60, h - 30), (w / 2 + 60, h - 30), (w / 2 - 25, 25), (w / 2 + 25, 25)]
+    for x, d in layout.fins:  # the folded fins lie between the lower bumpers and the panel's sides
+        reach = sorted((x - d * FIN_TAIL, x + d * FIN_LEN))
+        for bx, by in bumpers:
+            assert not (reach[0] - bumper_r - 1 < bx < reach[1] + bumper_r + 1
+                        and by - bumper_r < FIN_Y + FIN_H + EAR_H), "a bumper sits on a folded fin"
     for x, y in bumpers:
         plate += column(x, y, -PANEL_T - BUMPER, BUMPER + 0.01, bumper_r)
     # Hinge ears above and below each fin.
@@ -698,28 +704,33 @@ def panel(layout):
 FIN_PIVOT_Z = -PANEL_T - FIN_GAP - FIN_T / 2
 
 
-def fin(x, d, opened=False):
-    """A stand fin in calendar coordinates, folded flat behind the panel (or opened square to
-    it), pointing along d * X from its pivot at x. An M3 screw through each ear, cutting its
-    thread in the fin, is a pivot. Its short tail beyond the pivot meets the panel when the fin
-    stands square to it, which stops it there; its lower edge falls to a toe just clear of the
-    table."""
-    pts = [(-FIN_TAIL, FIN_Y), (8, FIN_Y), (FIN_LEN, FIN_TOE), (FIN_LEN, FIN_TOE + 20), (8, FIN_Y + FIN_H),
-           (-FIN_TAIL, FIN_Y + FIN_H)]
+def fin(x, d, angle=0.0):
+    """A stand fin in calendar coordinates, folded flat behind the panel (angle 0) or opened by
+    angle degrees, pointing along d * X from its pivot at x. An M3 screw through each ear,
+    cutting its thread in the fin, is a pivot. Its short tail beyond the pivot meets the panel
+    when the fin stands square to it, which stops it there; its lower edge falls to a toe just
+    clear of the table."""
+    pts = [(0, FIN_Y), (8, FIN_Y), (FIN_LEN, FIN_TOE), (FIN_LEN, FIN_TOE + 20), (8, FIN_Y + FIN_H), (0, FIN_Y + FIN_H)]
     body = bd.extrude(bd.Pos(0, 0, -FIN_T / 2) * bd.Polygon(*pts, align=None), amount=FIN_T)
+    # The tail. A point of it at radius r, a degrees toward the panel from the fin's midline,
+    # reaches the panel's plane once the fin has turned 90 - a degrees, so the panel-side half is
+    # rounded inside FIN_TAIL. The other half stays square: its end face lands flat on the panel
+    # at 90 degrees, and that's the stop.
+    tail = slab(-FIN_TAIL, 0.01, FIN_Y, FIN_Y + FIN_H, -FIN_T / 2, 0)
+    tail += slab(-FIN_TAIL, 0.01, FIN_Y, FIN_Y + FIN_H, 0, FIN_T / 2) & y_cylinder(FIN_TAIL - TAIL_RELIEF, FIN_Y - 1, FIN_H + 2)
+    body += tail
     for y0 in (FIN_Y - 0.01, FIN_Y + FIN_H - 8):
         body -= y_cylinder(SCREW_PILOT / 2, y0, 8.01)
     if d < 0:
         body = bd.mirror(body, bd.Plane.YZ)
-    if opened:
-        body = bd.Rot(0, 90 * d, 0) * body
+    body = bd.Rot(0, angle * d, 0) * body
     return finish(bd.Pos(x, 0, FIN_PIVOT_Z) * body, "Stand fin", CHARCOAL)
 
 
 def calendar(language="da", standing=False):
     """The whole calendar, Z up, facing -Y; standing opens the fins."""
     layout = Layout(modules())
-    parts = [panel(layout)] + [fin(x, d, standing) for x, d in layout.fins]
+    parts = [panel(layout)] + [fin(x, d, 90 if standing else 0) for x, d in layout.fins]
     for key, m in layout.mods.items():
         move = layout.move(key)
         if not m.drums:

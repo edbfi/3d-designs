@@ -1,16 +1,17 @@
 """Build and slice-check the class calendar's Bambu Studio projects, and export its STEP.
 
   ../tools/docker/run.sh python3 tools/build.py --jobs 2
-  ../tools/docker/run.sh python3 tools/build.py --jobs 2 --only a1-mini
+  ../tools/docker/run.sh python3 tools/build.py --jobs 2 --only 'mechanism-a1-mini$'
 
-The projects and the STEP go to build/release/; docs/build-summary.* is rewritten after a full
-build.
+The projects and the STEP go to build/release/. The STEP, the README picture and
+docs/build-summary.* are written by a full build only, not with --only.
 """
 import argparse
 from concurrent.futures import ProcessPoolExecutor
 import importlib.util
 import json
 import multiprocessing
+import re
 import struct
 from pathlib import Path
 import zipfile
@@ -36,9 +37,9 @@ PRINTERS = ["a1-mini", "a2l"]
 LANGUAGES = {"da": "danish", "en": "english"}
 PRODUCTS = ["mechanism", *LANGUAGES.values()]
 PALETTE = [design.WHITE, design.CHARCOAL] + [bg for bg, _ in design.WEEKDAY_COLOURS]
-# Weekday tile plates: at most three background colours and one lettering colour each, so every
-# plate fits a four-slot AMS lite.
-WEEKDAY_PLATES = [[0, 1, 2], [3, 5, 6], [4]]
+# Weekday tile plates, grouped by lettering colour: at most three background colours and one
+# lettering colour each, so every plate fits a four-slot AMS lite.
+WEEKDAY_PLATES = [[0, 2, 4], [1, 3, 6], [5]]
 
 
 class Project(bambu.Project):
@@ -78,7 +79,7 @@ def plate_groups(layout, product, printer):
         groups = [("Header", "Header", design.header_prints(layout, language))]
         week = tiles(mods["weekday"].drums[0], language)
         for i, days in enumerate(WEEKDAY_PLATES, start=1):
-            groups += [(f"Weekday tiles {i}", *week[d]) for d in days]
+            groups += [(f"Weekday tiles {i} of {len(WEEKDAY_PLATES)}", *week[d]) for d in days]
         units = tiles(mods["date"].drums[1], language)
         months = tiles(mods["month"].drums[0], language)
         return groups + [("Date and month tiles", label, solids) for label, solids in units + months]
@@ -92,8 +93,8 @@ def plate_groups(layout, product, printer):
     groups += [("Drums", f"{p.name} cap", parts[f"{p.name} cap"]) for p in drums]
     groups += [("Drums", f"{m.name} axle", parts[f"{m.name} axle"]) for m in drum_modules]
     pieces = design.panel_pieces(layout, split=printer == "a1-mini")
-    groups += [("Back panel", name, solids) for name, solids in pieces.items()]
-    groups += [("Back panel", "Stand fin", parts["Stand fin"]) for _ in range(2)]
+    groups += [("Back panel and fins", name, solids) for name, solids in pieces.items()]
+    groups += [("Back panel and fins", "Stand fin", parts["Stand fin"]) for _ in range(2)]
     # The tens tiles are blank, 1, 2 and 3 in every language.
     tens = mods["date"].drums[0]
     return groups + [("Tens tiles", label, solids) for label, solids in tiles(tens, "da")]
@@ -116,6 +117,10 @@ def make_project(layout, product, printer, build):
     plates = {}
     for plate, label, group in groups:
         plates.setdefault(plate, []).append(bambu.Group(label, [next(parts) for _ in group]))
+    for name, members in plates.items():  # a four-slot AMS lite prints every plate
+        filaments = {p.filament for g in members for p in g.parts}
+        if len(filaments) > 4:
+            raise RuntimeError(f"{product}-{printer}: plate {name!r} needs {len(filaments)} filaments")
     palette = PALETTE if product != "mechanism" else PALETTE[:2]
     return Project(product, printer, palette, [bambu.PlateSpec(name, members) for name, members in plates.items()])
 
@@ -149,8 +154,24 @@ def as_data(project):
     return project.product, project.printer, project.filaments, plates
 
 
+def check_stand(layout):
+    """The fins swing from folded to square without touching the panel, its bumpers or its
+    ears, and their tails stop them there: a little further, they run into the panel."""
+    panel = design.panel(layout)
+    for x, d in layout.fins:
+        for angle in range(0, 91, 10):
+            clash = (design.fin(x, d, angle) & panel).volume
+            if clash > 1e-3:
+                raise RuntimeError(f"stand fin at x = {x:.0f} hits the panel at {angle} degrees ({clash:.2f} mm3)")
+        if (design.fin(x, d, 95) & panel).volume < 1:
+            raise RuntimeError(f"stand fin at x = {x:.0f} doesn't stop at 90 degrees")
+
+
 def project_in_child(product, printer, build):
-    return as_data(make_project(design.Layout(design.modules()), product, printer, build))
+    layout = design.Layout(design.modules())
+    if product == "mechanism":
+        check_stand(layout)
+    return as_data(make_project(layout, product, printer, build))
 
 
 def export_assembly(release, build):
@@ -214,7 +235,7 @@ def write_summary(results, docs):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--only", choices=PRINTERS)
+    parser.add_argument("--only", metavar="REGEX", help="build only the projects whose key matches, such as 'mechanism-a1-mini$'")
     # Taken for the repo's common build command; the meshes export one at a time (make_project).
     parser.add_argument("--jobs", type=int, default=2, help="accepted and unused")
     args = parser.parse_args()
@@ -223,7 +244,7 @@ def main():
     release.mkdir(parents=True, exist_ok=True)
     results = []
     for product, printer in [(product, printer) for printer in PRINTERS for product in PRODUCTS]:
-        if args.only and printer != args.only:
+        if args.only and not re.search(args.only, f"class-calendar-{product}-{printer}"):
             continue
         project = in_child(project_in_child, product, printer, build)
         print(f"Slice-checking {project.key}", flush=True)
