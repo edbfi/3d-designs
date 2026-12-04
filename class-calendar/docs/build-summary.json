@@ -12,54 +12,28 @@
    {
     "plate": 1,
     "name": "Fit test (print first)",
-    "minutes": 32,
-    "purge_g": 0.0,
+    "minutes": 154,
+    "purge_g": 19.8,
     "grams": {
-     "2": 12.8
+     "1": 17.1,
+     "2": 25.5
     },
-    "colour_changes": 0,
+    "colour_changes": 61,
     "objects": [
      "Core slice",
      "Tile slice",
-     "Axle stub"
+     "Stub",
+     "Wall slice"
     ],
     "warning": ""
    },
    {
     "plate": 2,
-    "name": "Housings 1 of 3",
-    "minutes": 216,
+    "name": "Month housing",
+    "minutes": 271,
     "purge_g": 0.0,
     "grams": {
-     "1": 128.5
-    },
-    "colour_changes": 0,
-    "objects": [
-     "Weekday housing"
-    ],
-    "warning": ""
-   },
-   {
-    "plate": 3,
-    "name": "Housings 2 of 3",
-    "minutes": 287,
-    "purge_g": 0.0,
-    "grams": {
-     "1": 168.0
-    },
-    "colour_changes": 0,
-    "objects": [
-     "Date housing"
-    ],
-    "warning": ""
-   },
-   {
-    "plate": 4,
-    "name": "Housings 3 of 3",
-    "minutes": 370,
-    "purge_g": 0.0,
-    "grams": {
-     "1": 230.8
+     "2": 184.0
     },
     "colour_changes": 0,
     "objects": [
@@ -68,12 +42,40 @@
     "warning": ""
    },
    {
-    "plate": 5,
+    "plate": 3,
     "name": "Lids 1 of 3",
+    "minutes": 83,
+    "purge_g": 0.0,
+    "grams": {
+     "2": 43.4
+    },
+    "colour_changes": 0,
+    "objects": [
+     "Month lid"
+    ],
+    "warning": ""
+   },
+   {
+    "plate": 4,
+    "name": "Lids 2 of 3",
+    "minutes": 84,
+    "purge_g": 0.0,
+    "grams": {
+     "2": 43.3
+    },
+    "colour_changes": 0,
+    "objects": [
+     "Date lid"
+    ],
+    "warning": ""
+   },
+   {
+    "plate": 5,
+    "name": "Lids 3 of 3",
     "minutes": 76,
     "purge_g": 0.0,
     "grams": {
-     "1": 39.0
+     "2": 38.7
     },
     "colour_changes": 0,
     "objects": [
@@ -83,123 +85,11 @@
    },
    {
     "plate": 6,
-    "name": "Lids 2 of 3",
-    "minutes": 87,
+    "name": "Drums 1 of 4",
+    "minutes": 313,
     "purge_g": 0.0,
     "grams": {
-     "1": 40.9
-    },
-    "colour_changes": 0,
-    "objects": [
-     "Date lid"
-    ],
-    "warning": ""
-   },
-   {
-    "plate": 7,
-    "name": "Lids 3 of 3",
-    "minutes": 107,
-    "purge_g": 0.0,
-    "grams": {
-     "1": 57.1
-    },
-    "colour_changes": 0,
-    "objects": [
-     "Month lid"
-    ],
-    "warning": ""
-   },
-   {
-    "plate": 8,
-    "name": "Spacers 1 of 3",
-    "minutes": 119,
-    "purge_g": 0.0,
-    "grams": {
-     "1": 75.0
-    },
-    "colour_changes": 0,
-    "objects": [
-     "Weekday spacer"
-    ],
-    "warning": ""
-   },
-   {
-    "plate": 9,
-    "name": "Spacers 2 of 3",
-    "minutes": 69,
-    "purge_g": 0.0,
-    "grams": {
-     "1": 37.1
-    },
-    "colour_changes": 0,
-    "objects": [
-     "Date spacer"
-    ],
-    "warning": ""
-   },
-   {
-    "plate": 10,
-    "name": "Spacers 3 of 3",
-    "minutes": 45,
-    "purge_g": 0.0,
-    "grams": {
-     "1": 21.8
-    },
-    "colour_changes": 0,
-    "objects": [
-     "Month spacer"
-    ],
-    "warning": ""
-   },
-   {
-    "plate": 11,
-    "name": "Drums 1 of 7",
-    "minutes": 215,
-    "purge_g": 0.0,
-    "grams": {
-     "2": 106.1
-    },
-    "colour_changes": 0,
-    "objects": [
-     "Weekday drum"
-    ],
-    "warning": ""
-   },
-   {
-    "plate": 12,
-    "name": "Drums 2 of 7",
-    "minutes": 129,
-    "purge_g": 0.0,
-    "grams": {
-     "2": 75.3
-    },
-    "colour_changes": 0,
-    "objects": [
-     "Tens drum"
-    ],
-    "warning": ""
-   },
-   {
-    "plate": 13,
-    "name": "Drums 3 of 7",
-    "minutes": 137,
-    "purge_g": 0.0,
-    "grams": {
-     "2": 77.5
-    },
-    "colour_changes": 0,
-    "objects": [
-     "Units drum"
-    ],
-    "warning": ""
-   },
-   {
-    "plate": 14,
-    "name": "Drums 4 of 7",
-    "minutes": 375,
-    "purge_g": 0.0,
-    "grams": {
-     "2": 198.3
+     "2": 166.0
     },
     "colour_changes": 0,
     "objects": [
@@ -208,27 +98,82 @@
     "warning": ""
    },
    {
-    "plate": 15,
-    "name": "Drums 5 of 7",
-    "minutes": 40,
+    "plate": 7,
+    "name": "Drums 2 of 4",
+    "minutes": 154,
     "purge_g": 0.0,
     "grams": {
-     "2": 24.1
+     "2": 85.5
     },
     "colour_changes": 0,
     "objects": [
-     "Weekday cap",
+     "Tens drum"
+    ],
+    "warning": ""
+   },
+   {
+    "plate": 8,
+    "name": "Drums 3 of 4",
+    "minutes": 159,
+    "purge_g": 0.0,
+    "grams": {
+     "2": 85.3
+    },
+    "colour_changes": 0,
+    "objects": [
+     "Units drum"
+    ],
+    "warning": ""
+   },
+   {
+    "plate": 9,
+    "name": "Drums 4 of 4",
+    "minutes": 272,
+    "purge_g": 0.0,
+    "grams": {
+     "2": 140.1
+    },
+    "colour_changes": 0,
+    "objects": [
+     "Weekday drum"
+    ],
+    "warning": ""
+   },
+   {
+    "plate": 10,
+    "name": "Caps, knobs and foot 1 of 6",
+    "minutes": 34,
+    "purge_g": 0.0,
+    "grams": {
+     "2": 21.1
+    },
+    "colour_changes": 0,
+    "objects": [
+     "Month cap"
+    ],
+    "warning": ""
+   },
+   {
+    "plate": 11,
+    "name": "Caps, knobs and foot 2 of 6",
+    "minutes": 31,
+    "purge_g": 0.0,
+    "grams": {
+     "2": 19.1
+    },
+    "colour_changes": 0,
+    "objects": [
      "Tens cap"
     ],
     "warning": ""
    },
    {
-    "plate": 16,
-    "name": "Drums 6 of 7",
-    "minutes": 29,
+    "plate": 12,
+    "name": "Caps, knobs and foot 3 of 6",
+    "minutes": 31,
     "purge_g": 0.0,
     "grams": {
-     "2": 16.7
+     "2": 19.1
     },
     "colour_changes": 0,
     "objects": [
@@ -237,101 +182,63 @@
     "warning": ""
    },
    {
-    "plate": 17,
-    "name": "Drums 7 of 7",
-    "minutes": 60,
-    "purge_g": 0.0,
+    "plate": 13,
+    "name": "Caps, knobs and foot 4 of 6",
+    "minutes": 160,
+    "purge_g": 10.8,
     "grams": {
-     "2": 37.8
+     "1": 48.3,
+     "2": 16.7
     },
-    "colour_changes": 0,
+    "colour_changes": 33,
     "objects": [
-     "Month cap",
-     "Weekday axle",
-     "Date axle",
-     "Month axle"
+     "Weekday cap",
+     "Knob",
+     "Knob",
+     "Knob"
     ],
     "warning": ""
    },
    {
-    "plate": 18,
-    "name": "Back panel and fins 1 of 5",
-    "minutes": 74,
-    "purge_g": 0.0,
+    "plate": 14,
+    "name": "Caps, knobs and foot 5 of 6",
+    "minutes": 258,
+    "purge_g": 32.1,
     "grams": {
-     "2": 53.3
+     "1": 65.8,
+     "2": 6.7
     },
-    "colour_changes": 0,
+    "colour_changes": 100,
     "objects": [
-     "Back panel lower left"
+     "Knob",
+     "Knob",
+     "Knob",
+     "Date coupler"
     ],
     "warning": ""
    },
    {
-    "plate": 19,
-    "name": "Back panel and fins 2 of 5",
-    "minutes": 73,
+    "plate": 15,
+    "name": "Caps, knobs and foot 6 of 6",
+    "minutes": 59,
     "purge_g": 0.0,
     "grams": {
-     "2": 53.8
+     "2": 46.6
     },
     "colour_changes": 0,
     "objects": [
-     "Back panel lower right"
+     "Foot"
     ],
     "warning": ""
    },
    {
-    "plate": 20,
-    "name": "Back panel and fins 3 of 5",
-    "minutes": 78,
-    "purge_g": 0.0,
-    "grams": {
-     "2": 53.1
-    },
-    "colour_changes": 0,
-    "objects": [
-     "Back panel upper left"
-    ],
-    "warning": ""
-   },
-   {
-    "plate": 21,
-    "name": "Back panel and fins 4 of 5",
-    "minutes": 74,
-    "purge_g": 0.0,
-    "grams": {
-     "2": 53.3
-    },
-    "colour_changes": 0,
-    "objects": [
-     "Back panel upper right"
-    ],
-    "warning": ""
-   },
-   {
-    "plate": 22,
-    "name": "Back panel and fins 5 of 5",
-    "minutes": 34,
-    "purge_g": 0.0,
-    "grams": {
-     "2": 20.7
-    },
-    "colour_changes": 0,
-    "objects": [
-     "Stand fin",
-     "Stand fin"
-    ],
-    "warning": ""
-   },
-   {
-    "plate": 23,
-    "name": "Tens tiles",
-    "minutes": 60,
+    "plate": 16,
+    "name": "Tens tiles 1 of 2",
+    "minutes": 69,
     "purge_g": 1.3,
     "grams": {
-     "1": 26.0,
-     "2": 0.6
+     "1": 34.7,
+     "2": 0.7
     },
     "colour_changes": 4,
     "objects": [
@@ -339,7 +246,21 @@
      "Tens 1",
      "Tens 2",
      "Tens 3",
-     "Tens blank",
+     "Tens blank"
+    ],
+    "warning": ""
+   },
+   {
+    "plate": 17,
+    "name": "Tens tiles 2 of 2",
+    "minutes": 48,
+    "purge_g": 1.3,
+    "grams": {
+     "1": 20.9,
+     "2": 0.7
+    },
+    "colour_changes": 4,
+    "objects": [
      "Tens 1",
      "Tens 2",
      "Tens 3"
@@ -368,80 +289,108 @@
   "plates": [
    {
     "plate": 1,
-    "name": "Header",
-    "minutes": 247,
-    "purge_g": 1.2,
+    "name": "Date housing",
+    "minutes": 289,
+    "purge_g": 0.7,
     "grams": {
-     "1": 160.8,
-     "2": 0.7
+     "1": 0.8,
+     "2": 187.3
     },
     "colour_changes": 3,
     "objects": [
-     "Header"
+     "Date housing"
     ],
     "warning": ""
    },
    {
     "plate": 2,
-    "name": "Weekday tiles 1 of 3",
-    "minutes": 140,
-    "purge_g": 12.1,
+    "name": "Weekday housing",
+    "minutes": 269,
+    "purge_g": 0.7,
     "grams": {
-     "2": 1.8,
-     "3": 12.0,
-     "5": 14.9,
-     "7": 13.0
+     "1": 1.0,
+     "2": 174.0
     },
-    "colour_changes": 45,
+    "colour_changes": 3,
     "objects": [
-     "Weekday Mandag",
-     "Weekday Onsdag",
-     "Weekday Fredag"
+     "Weekday housing"
     ],
     "warning": ""
    },
    {
     "plate": 3,
-    "name": "Weekday tiles 2 of 3",
-    "minutes": 133,
-    "purge_g": 8.7,
+    "name": "Weekday tiles 1 of 4",
+    "minutes": 103,
+    "purge_g": 7.8,
     "grams": {
-     "1": 2.0,
-     "4": 13.2,
-     "6": 11.2,
-     "9": 11.9
+     "2": 2.7,
+     "3": 16.1,
+     "5": 18.2
     },
-    "colour_changes": 45,
+    "colour_changes": 24,
     "objects": [
-     "Weekday Tirsdag",
-     "Weekday Torsdag",
-     "Weekday S\u00f8ndag"
+     "Weekday mandag",
+     "Weekday onsdag"
     ],
     "warning": ""
    },
    {
     "plate": 4,
-    "name": "Weekday tiles 3 of 3",
-    "minutes": 31,
-    "purge_g": 1.0,
+    "name": "Weekday tiles 2 of 4",
+    "minutes": 102,
+    "purge_g": 8.4,
     "grams": {
-     "2": 0.8,
-     "8": 10.2
+     "2": 2.5,
+     "7": 18.5,
+     "8": 16.5
     },
-    "colour_changes": 3,
+    "colour_changes": 24,
     "objects": [
-     "Weekday L\u00f8rdag"
+     "Weekday fredag",
+     "Weekday l\u00f8rdag"
     ],
     "warning": ""
    },
    {
     "plate": 5,
-    "name": "Date and month tiles 1 of 5",
-    "minutes": 69,
+    "name": "Weekday tiles 3 of 4",
+    "minutes": 97,
+    "purge_g": 3.9,
+    "grams": {
+     "1": 2.8,
+     "4": 15.4,
+     "6": 14.9
+    },
+    "colour_changes": 24,
+    "objects": [
+     "Weekday tirsdag",
+     "Weekday torsdag"
+    ],
+    "warning": ""
+   },
+   {
+    "plate": 6,
+    "name": "Weekday tiles 4 of 4",
+    "minutes": 39,
+    "purge_g": 1.0,
+    "grams": {
+     "1": 1.8,
+     "9": 13.8
+    },
+    "colour_changes": 3,
+    "objects": [
+     "Weekday s\u00f8ndag"
+    ],
+    "warning": ""
+   },
+   {
+    "plate": 7,
+    "name": "Date and month tiles 1 of 6",
+    "minutes": 82,
     "purge_g": 1.2,
     "grams": {
-     "1": 28.2,
-     "2": 1.1
+     "1": 37.4,
+     "2": 1.9
     },
     "colour_changes": 3,
     "objects": [
@@ -451,78 +400,92 @@
      "Units 3.",
      "Units 4.",
      "Units 5.",
-     "Units 6.",
-     "Units 7.",
-     "Units 8.",
-     "Units 9."
-    ],
-    "warning": ""
-   },
-   {
-    "plate": 6,
-    "name": "Date and month tiles 2 of 5",
-    "minutes": 70,
-    "purge_g": 1.2,
-    "grams": {
-     "1": 29.8,
-     "2": 1.4
-    },
-    "colour_changes": 3,
-    "objects": [
-     "Month Januar",
-     "Month Februar",
-     "Month Marts"
-    ],
-    "warning": ""
-   },
-   {
-    "plate": 7,
-    "name": "Date and month tiles 3 of 5",
-    "minutes": 68,
-    "purge_g": 1.2,
-    "grams": {
-     "1": 30.1,
-     "2": 1.1
-    },
-    "colour_changes": 3,
-    "objects": [
-     "Month April",
-     "Month Maj",
-     "Month Juni"
+     "Units 6."
     ],
     "warning": ""
    },
    {
     "plate": 8,
-    "name": "Date and month tiles 4 of 5",
-    "minutes": 71,
+    "name": "Date and month tiles 2 of 6",
+    "minutes": 62,
     "purge_g": 1.2,
     "grams": {
-     "1": 29.6,
-     "2": 1.5
+     "1": 26.4,
+     "2": 1.3
     },
     "colour_changes": 3,
     "objects": [
-     "Month Juli",
-     "Month August",
-     "Month September"
+     "Units 7.",
+     "Units 8.",
+     "Units 9.",
+     "Month januar"
     ],
     "warning": ""
    },
    {
     "plate": 9,
-    "name": "Date and month tiles 5 of 5",
-    "minutes": 73,
+    "name": "Date and month tiles 3 of 6",
+    "minutes": 70,
     "purge_g": 1.2,
     "grams": {
-     "1": 29.3,
-     "2": 1.9
+     "1": 30.3,
+     "2": 1.2
     },
     "colour_changes": 3,
     "objects": [
-     "Month Oktober",
-     "Month November",
-     "Month December"
+     "Month februar",
+     "Month marts",
+     "Month april"
+    ],
+    "warning": ""
+   },
+   {
+    "plate": 10,
+    "name": "Date and month tiles 4 of 6",
+    "minutes": 68,
+    "purge_g": 1.2,
+    "grams": {
+     "1": 30.6,
+     "2": 0.9
+    },
+    "colour_changes": 3,
+    "objects": [
+     "Month maj",
+     "Month juni",
+     "Month juli"
+    ],
+    "warning": ""
+   },
+   {
+    "plate": 11,
+    "name": "Date and month tiles 5 of 6",
+    "minutes": 73,
+    "purge_g": 1.2,
+    "grams": {
+     "1": 29.9,
+     "2": 1.6
+    },
+    "colour_changes": 3,
+    "objects": [
+     "Month august",
+     "Month september",
+     "Month oktober"
+    ],
+    "warning": ""
+   },
+   {
+    "plate": 12,
+    "name": "Date and month tiles 6 of 6",
+    "minutes": 54,
+    "purge_g": 1.2,
+    "grams": {
+     "1": 20.1,
+     "2": 1.3
+    },
+    "colour_changes": 3,
+    "objects": [
+     "Month november",
+     "Month december"
     ],
     "warning": ""
    }
@@ -548,80 +511,107 @@
   "plates": [
    {
     "plate": 1,
-    "name": "Header",
-    "minutes": 242,
-    "purge_g": 1.2,
+    "name": "Date housing",
+    "minutes": 285,
+    "purge_g": 0.0,
     "grams": {
-     "1": 160.7,
-     "2": 0.7
+     "2": 187.9
     },
-    "colour_changes": 3,
+    "colour_changes": 0,
     "objects": [
-     "Header"
+     "Date housing"
     ],
     "warning": ""
    },
    {
     "plate": 2,
-    "name": "Weekday tiles 1 of 3",
-    "minutes": 141,
-    "purge_g": 12.5,
+    "name": "Weekday housing",
+    "minutes": 267,
+    "purge_g": 0.7,
     "grams": {
-     "2": 2.0,
-     "3": 12.1,
-     "5": 14.6,
-     "7": 13.5
+     "1": 1.0,
+     "2": 173.9
     },
-    "colour_changes": 45,
+    "colour_changes": 3,
     "objects": [
-     "Weekday Monday",
-     "Weekday Wednesday",
-     "Weekday Friday"
+     "Weekday housing"
     ],
     "warning": ""
    },
    {
     "plate": 3,
-    "name": "Weekday tiles 2 of 3",
-    "minutes": 134,
-    "purge_g": 8.8,
+    "name": "Weekday tiles 1 of 4",
+    "minutes": 102,
+    "purge_g": 7.8,
     "grams": {
-     "1": 2.1,
-     "4": 13.1,
-     "6": 11.3,
-     "9": 12.0
+     "2": 2.0,
+     "3": 16.3,
+     "5": 18.5
     },
-    "colour_changes": 45,
+    "colour_changes": 24,
     "objects": [
-     "Weekday Tuesday",
-     "Weekday Thursday",
-     "Weekday Sunday"
+     "Weekday Monday",
+     "Weekday Wednesday"
     ],
     "warning": ""
    },
    {
     "plate": 4,
-    "name": "Weekday tiles 3 of 3",
-    "minutes": 32,
-    "purge_g": 1.0,
+    "name": "Weekday tiles 2 of 4",
+    "minutes": 101,
+    "purge_g": 8.3,
     "grams": {
-     "2": 0.8,
-     "8": 10.1
+     "2": 1.7,
+     "7": 18.6,
+     "8": 17.1
     },
-    "colour_changes": 3,
+    "colour_changes": 24,
     "objects": [
+     "Weekday Friday",
      "Weekday Saturday"
     ],
     "warning": ""
    },
    {
     "plate": 5,
-    "name": "Date and month tiles 1 of 5",
-    "minutes": 68,
+    "name": "Weekday tiles 3 of 4",
+    "minutes": 95,
+    "purge_g": 4.0,
+    "grams": {
+     "1": 2.1,
+     "4": 15.6,
+     "6": 15.5
+    },
+    "colour_changes": 24,
+    "objects": [
+     "Weekday Tuesday",
+     "Weekday Thursday"
+    ],
+    "warning": ""
+   },
+   {
+    "plate": 6,
+    "name": "Weekday tiles 4 of 4",
+    "minutes": 38,
+    "purge_g": 1.0,
+    "grams": {
+     "1": 1.3,
+     "9": 14.3
+    },
+    "colour_changes": 3,
+    "objects": [
+     "Weekday Sunday"
+    ],
+    "warning": ""
+   },
+   {
+    "plate": 7,
+    "name": "Date and month tiles 1 of 6",
+    "minutes": 81,
     "purge_g": 1.2,
     "grams": {
-     "1": 28.3,
-     "2": 1.0
+     "1": 37.6,
+     "2": 1.7
     },
     "colour_changes": 3,
     "objects": [
@@ -631,76 +621,90 @@
      "Units 3",
      "Units 4",
      "Units 5",
-     "Units 6",
-     "Units 7",
-     "Units 8",
-     "Units 9"
-    ],
-    "warning": ""
-   },
-   {
-    "plate": 6,
-    "name": "Date and month tiles 2 of 5",
-    "minutes": 71,
-    "purge_g": 1.2,
-    "grams": {
-     "1": 29.6,
-     "2": 1.5
-    },
-    "colour_changes": 3,
-    "objects": [
-     "Month January",
-     "Month February",
-     "Month March"
-    ],
-    "warning": ""
-   },
-   {
-    "plate": 7,
-    "name": "Date and month tiles 3 of 5",
-    "minutes": 68,
-    "purge_g": 1.2,
-    "grams": {
-     "1": 30.1,
-     "2": 1.1
-    },
-    "colour_changes": 3,
-    "objects": [
-     "Month April",
-     "Month May",
-     "Month June"
+     "Units 6"
     ],
     "warning": ""
    },
    {
     "plate": 8,
-    "name": "Date and month tiles 4 of 5",
-    "minutes": 71,
+    "name": "Date and month tiles 2 of 6",
+    "minutes": 62,
     "purge_g": 1.2,
     "grams": {
-     "1": 29.6,
-     "2": 1.5
+     "1": 26.4,
+     "2": 1.2
     },
     "colour_changes": 3,
     "objects": [
-     "Month July",
-     "Month August",
-     "Month September"
+     "Units 7",
+     "Units 8",
+     "Units 9",
+     "Month January"
     ],
     "warning": ""
    },
    {
     "plate": 9,
-    "name": "Date and month tiles 5 of 5",
-    "minutes": 73,
+    "name": "Date and month tiles 3 of 6",
+    "minutes": 71,
     "purge_g": 1.2,
     "grams": {
-     "1": 29.3,
-     "2": 1.8
+     "1": 30.1,
+     "2": 1.4
     },
     "colour_changes": 3,
     "objects": [
-     "Month October",
+     "Month February",
+     "Month March",
+     "Month April"
+    ],
+    "warning": ""
+   },
+   {
+    "plate": 10,
+    "name": "Date and month tiles 4 of 6",
+    "minutes": 68,
+    "purge_g": 1.2,
+    "grams": {
+     "1": 30.5,
+     "2": 1.0
+    },
+    "colour_changes": 3,
+    "objects": [
+     "Month May",
+     "Month June",
+     "Month July"
+    ],
+    "warning": ""
+   },
+   {
+    "plate": 11,
+    "name": "Date and month tiles 5 of 6",
+    "minutes": 74,
+    "purge_g": 1.2,
+    "grams": {
+     "1": 29.8,
+     "2": 1.7
+    },
+    "colour_changes": 3,
+    "objects": [
+     "Month August",
+     "Month September",
+     "Month October"
+    ],
+    "warning": ""
+   },
+   {
+    "plate": 12,
+    "name": "Date and month tiles 6 of 6",
+    "minutes": 54,
+    "purge_g": 1.2,
+    "grams": {
+     "1": 20.1,
+     "2": 1.4
+    },
+    "colour_changes": 3,
+    "objects": [
      "Month November",
      "Month December"
     ],
@@ -722,141 +726,128 @@
    {
     "plate": 1,
     "name": "Fit test (print first)",
-    "minutes": 32,
-    "purge_g": 0.0,
+    "minutes": 127,
+    "purge_g": 19.8,
     "grams": {
-     "2": 12.7
+     "1": 17.1,
+     "2": 25.4
     },
-    "colour_changes": 0,
+    "colour_changes": 61,
     "objects": [
      "Core slice",
      "Tile slice",
-     "Axle stub"
+     "Stub",
+     "Wall slice"
     ],
     "warning": ""
    },
    {
     "plate": 2,
-    "name": "Housings",
-    "minutes": 884,
+    "name": "Month housing",
+    "minutes": 276,
     "purge_g": 0.0,
     "grams": {
-     "1": 527.1
+     "2": 183.9
     },
     "colour_changes": 0,
     "objects": [
-     "Weekday housing",
-     "Date housing",
      "Month housing"
     ],
     "warning": ""
    },
    {
     "plate": 3,
-    "name": "Lids",
-    "minutes": 216,
+    "name": "Lids 1 of 2",
+    "minutes": 139,
     "purge_g": 0.0,
     "grams": {
-     "1": 136.6
+     "2": 86.5
     },
     "colour_changes": 0,
     "objects": [
-     "Weekday lid",
-     "Date lid",
-     "Month lid"
+     "Month lid",
+     "Date lid"
     ],
     "warning": ""
    },
    {
     "plate": 4,
-    "name": "Spacers",
-    "minutes": 223,
+    "name": "Lids 2 of 2",
+    "minutes": 76,
     "purge_g": 0.0,
     "grams": {
-     "1": 133.6
+     "2": 38.6
     },
     "colour_changes": 0,
     "objects": [
-     "Weekday spacer",
-     "Date spacer",
-     "Month spacer"
+     "Weekday lid"
     ],
     "warning": ""
    },
    {
     "plate": 5,
-    "name": "Drums 1 of 2",
-    "minutes": 904,
+    "name": "Drums",
+    "minutes": 910,
     "purge_g": 0.0,
     "grams": {
-     "2": 464.2
+     "2": 476.6
     },
     "colour_changes": 0,
     "objects": [
-     "Weekday drum",
+     "Month drum",
      "Tens drum",
      "Units drum",
-     "Month drum",
-     "Weekday cap"
+     "Weekday drum"
     ],
     "warning": ""
    },
    {
     "plate": 6,
-    "name": "Drums 2 of 2",
-    "minutes": 105,
-    "purge_g": 0.0,
+    "name": "Caps, knobs and foot 1 of 2",
+    "minutes": 399,
+    "purge_g": 32.1,
     "grams": {
-     "2": 70.9
+     "1": 105.1,
+     "2": 80.3
     },
-    "colour_changes": 0,
+    "colour_changes": 100,
     "objects": [
+     "Month cap",
      "Tens cap",
      "Units cap",
-     "Month cap",
-     "Weekday axle",
-     "Date axle",
-     "Month axle"
+     "Weekday cap",
+     "Knob",
+     "Knob",
+     "Knob",
+     "Knob",
+     "Knob",
+     "Knob",
+     "Date coupler"
     ],
     "warning": ""
    },
    {
     "plate": 7,
-    "name": "Back panel and fins 1 of 2",
-    "minutes": 248,
+    "name": "Caps, knobs and foot 2 of 2",
+    "minutes": 59,
     "purge_g": 0.0,
     "grams": {
-     "2": 208.9
+     "2": 46.5
     },
     "colour_changes": 0,
     "objects": [
-     "Back panel"
+     "Foot"
     ],
     "warning": ""
    },
    {
     "plate": 8,
-    "name": "Back panel and fins 2 of 2",
-    "minutes": 35,
-    "purge_g": 0.0,
-    "grams": {
-     "2": 20.6
-    },
-    "colour_changes": 0,
-    "objects": [
-     "Stand fin",
-     "Stand fin"
-    ],
-    "warning": ""
-   },
-   {
-    "plate": 9,
     "name": "Tens tiles",
-    "minutes": 59,
+    "minutes": 101,
     "purge_g": 1.3,
     "grams": {
-     "1": 25.9,
-     "2": 0.6
+     "1": 54.3,
+     "2": 1.2
     },
     "colour_changes": 4,
     "objects": [
@@ -893,80 +884,95 @@
   "plates": [
    {
     "plate": 1,
-    "name": "Header",
-    "minutes": 243,
-    "purge_g": 1.2,
+    "name": "Date housing",
+    "minutes": 287,
+    "purge_g": 0.7,
     "grams": {
-     "1": 160.7,
-     "2": 0.6
+     "1": 0.8,
+     "2": 187.2
     },
     "colour_changes": 3,
     "objects": [
-     "Header"
+     "Date housing"
     ],
     "warning": ""
    },
    {
     "plate": 2,
-    "name": "Weekday tiles 1 of 3",
-    "minutes": 120,
-    "purge_g": 12.5,
+    "name": "Weekday housing",
+    "minutes": 263,
+    "purge_g": 0.7,
     "grams": {
-     "2": 1.8,
-     "3": 12.0,
-     "5": 14.8,
-     "7": 13.4
+     "1": 0.9,
+     "2": 173.9
     },
-    "colour_changes": 45,
+    "colour_changes": 3,
     "objects": [
-     "Weekday Mandag",
-     "Weekday Onsdag",
-     "Weekday Fredag"
+     "Weekday housing"
     ],
     "warning": ""
    },
    {
     "plate": 3,
-    "name": "Weekday tiles 2 of 3",
-    "minutes": 115,
-    "purge_g": 8.7,
+    "name": "Weekday tiles 1 of 3",
+    "minutes": 143,
+    "purge_g": 12.1,
     "grams": {
-     "1": 2.0,
-     "4": 13.2,
-     "6": 11.3,
-     "9": 11.7
+     "2": 3.6,
+     "3": 16.1,
+     "5": 19.0,
+     "7": 17.1
     },
     "colour_changes": 45,
     "objects": [
-     "Weekday Tirsdag",
-     "Weekday Torsdag",
-     "Weekday S\u00f8ndag"
+     "Weekday mandag",
+     "Weekday onsdag",
+     "Weekday fredag"
     ],
     "warning": ""
    },
    {
     "plate": 4,
-    "name": "Weekday tiles 3 of 3",
-    "minutes": 30,
-    "purge_g": 1.0,
+    "name": "Weekday tiles 2 of 3",
+    "minutes": 138,
+    "purge_g": 8.7,
     "grams": {
-     "2": 0.7,
-     "8": 10.2
+     "1": 3.8,
+     "4": 17.3,
+     "6": 15.3,
+     "9": 15.8
     },
-    "colour_changes": 3,
+    "colour_changes": 45,
     "objects": [
-     "Weekday L\u00f8rdag"
+     "Weekday tirsdag",
+     "Weekday torsdag",
+     "Weekday s\u00f8ndag"
     ],
     "warning": ""
    },
    {
     "plate": 5,
+    "name": "Weekday tiles 3 of 3",
+    "minutes": 37,
+    "purge_g": 1.0,
+    "grams": {
+     "2": 1.2,
+     "8": 14.3
+    },
+    "colour_changes": 3,
+    "objects": [
+     "Weekday l\u00f8rdag"
+    ],
+    "warning": ""
+   },
+   {
+    "plate": 6,
     "name": "Date and month tiles 1 of 2",
-    "minutes": 282,
+    "minutes": 227,
     "purge_g": 1.2,
     "grams": {
-     "1": 133.5,
-     "2": 5.1
+     "1": 111.7,
+     "2": 4.1
     },
     "colour_changes": 3,
     "objects": [
@@ -980,32 +986,32 @@
      "Units 7.",
      "Units 8.",
      "Units 9.",
-     "Month Januar",
-     "Month Februar",
-     "Month Marts",
-     "Month April",
-     "Month Maj",
-     "Month Juni",
-     "Month Juli",
-     "Month August",
-     "Month September",
-     "Month Oktober",
-     "Month November"
+     "Month januar",
+     "Month februar",
+     "Month marts",
+     "Month april",
+     "Month maj",
+     "Month juni"
     ],
     "warning": ""
    },
    {
-    "plate": 6,
+    "plate": 7,
     "name": "Date and month tiles 2 of 2",
-    "minutes": 31,
+    "minutes": 133,
     "purge_g": 1.2,
     "grams": {
-     "1": 10.4,
-     "2": 0.8
+     "1": 58.9,
+     "2": 2.7
     },
     "colour_changes": 3,
     "objects": [
-     "Month December"
+     "Month juli",
+     "Month august",
+     "Month september",
+     "Month oktober",
+     "Month november",
+     "Month december"
     ],
     "warning": ""
    }
@@ -1031,29 +1037,43 @@
   "plates": [
    {
     "plate": 1,
-    "name": "Header",
-    "minutes": 243,
-    "purge_g": 1.2,
+    "name": "Date housing",
+    "minutes": 288,
+    "purge_g": 0.0,
     "grams": {
-     "1": 160.7,
-     "2": 0.7
+     "2": 187.8
     },
-    "colour_changes": 3,
+    "colour_changes": 0,
     "objects": [
-     "Header"
+     "Date housing"
     ],
     "warning": ""
    },
    {
     "plate": 2,
-    "name": "Weekday tiles 1 of 3",
-    "minutes": 121,
-    "purge_g": 12.5,
+    "name": "Weekday housing",
+    "minutes": 265,
+    "purge_g": 0.7,
     "grams": {
-     "2": 1.9,
-     "3": 12.1,
-     "5": 14.6,
-     "7": 13.4
+     "1": 0.9,
+     "2": 173.9
+    },
+    "colour_changes": 3,
+    "objects": [
+     "Weekday housing"
+    ],
+    "warning": ""
+   },
+   {
+    "plate": 3,
+    "name": "Weekday tiles 1 of 3",
+    "minutes": 140,
+    "purge_g": 12.1,
+    "grams": {
+     "2": 2.5,
+     "3": 16.3,
+     "5": 19.3,
+     "7": 17.6
     },
     "colour_changes": 45,
     "objects": [
@@ -1064,15 +1084,15 @@
     "warning": ""
    },
    {
-    "plate": 3,
+    "plate": 4,
     "name": "Weekday tiles 2 of 3",
-    "minutes": 116,
-    "purge_g": 8.7,
+    "minutes": 135,
+    "purge_g": 8.8,
     "grams": {
-     "1": 2.0,
-     "4": 13.3,
-     "6": 10.9,
-     "9": 12.0
+     "1": 2.6,
+     "4": 17.5,
+     "6": 15.7,
+     "9": 16.5
     },
     "colour_changes": 45,
     "objects": [
@@ -1083,13 +1103,13 @@
     "warning": ""
    },
    {
-    "plate": 4,
+    "plate": 5,
     "name": "Weekday tiles 3 of 3",
-    "minutes": 31,
+    "minutes": 37,
     "purge_g": 1.0,
     "grams": {
-     "2": 0.8,
-     "8": 10.1
+     "2": 1.0,
+     "8": 14.6
     },
     "colour_changes": 3,
     "objects": [
@@ -1098,13 +1118,13 @@
     "warning": ""
    },
    {
-    "plate": 5,
+    "plate": 6,
     "name": "Date and month tiles 1 of 2",
-    "minutes": 282,
+    "minutes": 227,
     "purge_g": 1.2,
     "grams": {
-     "1": 133.5,
-     "2": 5.2
+     "1": 111.8,
+     "2": 4.1
     },
     "colour_changes": 3,
     "objects": [
@@ -1123,26 +1143,26 @@
      "Month March",
      "Month April",
      "Month May",
-     "Month June",
-     "Month July",
-     "Month August",
-     "Month September",
-     "Month October",
-     "Month November"
+     "Month June"
     ],
     "warning": ""
    },
    {
-    "plate": 6,
+    "plate": 7,
     "name": "Date and month tiles 2 of 2",
-    "minutes": 31,
+    "minutes": 133,
     "purge_g": 1.2,
     "grams": {
-     "1": 10.4,
-     "2": 0.8
+     "1": 58.7,
+     "2": 2.9
     },
     "colour_changes": 3,
     "objects": [
+     "Month July",
+     "Month August",
+     "Month September",
+     "Month October",
+     "Month November",
      "Month December"
     ],
     "warning": ""
