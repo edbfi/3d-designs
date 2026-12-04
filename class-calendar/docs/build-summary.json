@@ -12,28 +12,30 @@
    {
     "plate": 1,
     "name": "Fit test (print first)",
-    "minutes": 158,
-    "purge_g": 19.8,
+    "minutes": 190,
+    "purge_g": 25.7,
     "grams": {
-     "1": 17.6,
-     "2": 25.5
+     "1": 22.8,
+     "2": 24.8
     },
-    "colour_changes": 61,
+    "colour_changes": 80,
     "objects": [
      "Core slice",
      "Tile slice",
      "Stub",
-     "Wall slice"
+     "Wall slice",
+     "Rail",
+     "Groove"
     ],
     "warning": ""
    },
    {
     "plate": 2,
     "name": "Month housing",
-    "minutes": 267,
+    "minutes": 272,
     "purge_g": 0.0,
     "grams": {
-     "2": 184.1
+     "2": 186.6
     },
     "colour_changes": 0,
     "objects": [
@@ -44,10 +46,10 @@
    {
     "plate": 3,
     "name": "Lids 1 of 3",
-    "minutes": 83,
+    "minutes": 82,
     "purge_g": 0.0,
     "grams": {
-     "2": 43.4
+     "2": 43.3
     },
     "colour_changes": 0,
     "objects": [
@@ -58,7 +60,7 @@
    {
     "plate": 4,
     "name": "Lids 2 of 3",
-    "minutes": 85,
+    "minutes": 84,
     "purge_g": 0.0,
     "grams": {
      "2": 43.3
@@ -75,7 +77,7 @@
     "minutes": 76,
     "purge_g": 0.0,
     "grams": {
-     "2": 38.7
+     "2": 38.6
     },
     "colour_changes": 0,
     "objects": [
@@ -86,10 +88,10 @@
    {
     "plate": 6,
     "name": "Drums 1 of 4",
-    "minutes": 288,
+    "minutes": 287,
     "purge_g": 0.0,
     "grams": {
-     "2": 150.9
+     "2": 150.7
     },
     "colour_changes": 0,
     "objects": [
@@ -100,10 +102,10 @@
    {
     "plate": 7,
     "name": "Drums 2 of 4",
-    "minutes": 143,
+    "minutes": 140,
     "purge_g": 0.0,
     "grams": {
-     "2": 78.4
+     "2": 78.2
     },
     "colour_changes": 0,
     "objects": [
@@ -114,10 +116,10 @@
    {
     "plate": 8,
     "name": "Drums 3 of 4",
-    "minutes": 144,
+    "minutes": 143,
     "purge_g": 0.0,
     "grams": {
-     "2": 78.1
+     "2": 78.0
     },
     "colour_changes": 0,
     "objects": [
@@ -128,10 +130,10 @@
    {
     "plate": 9,
     "name": "Drums 4 of 4",
-    "minutes": 247,
+    "minutes": 243,
     "purge_g": 0.0,
     "grams": {
-     "2": 127.2
+     "2": 127.0
     },
     "colour_changes": 0,
     "objects": [
@@ -184,7 +186,7 @@
    {
     "plate": 13,
     "name": "Caps, knobs and foot 4 of 6",
-    "minutes": 166,
+    "minutes": 163,
     "purge_g": 10.8,
     "grams": {
      "1": 49.7,
@@ -202,7 +204,7 @@
    {
     "plate": 14,
     "name": "Caps, knobs and foot 5 of 6",
-    "minutes": 264,
+    "minutes": 261,
     "purge_g": 32.1,
     "grams": {
      "1": 67.2,
@@ -223,7 +225,7 @@
     "minutes": 59,
     "purge_g": 0.0,
     "grams": {
-     "2": 46.7
+     "2": 46.2
     },
     "colour_changes": 0,
     "objects": [
@@ -290,11 +292,11 @@
    {
     "plate": 1,
     "name": "Date housing",
-    "minutes": 285,
+    "minutes": 304,
     "purge_g": 0.7,
     "grams": {
      "1": 0.8,
-     "2": 186.5
+     "2": 189.8
     },
     "colour_changes": 3,
     "objects": [
@@ -305,7 +307,7 @@
    {
     "plate": 2,
     "name": "Weekday housing",
-    "minutes": 266,
+    "minutes": 276,
     "purge_g": 0.7,
     "grams": {
      "1": 1.0,
@@ -512,10 +514,10 @@
    {
     "plate": 1,
     "name": "Date housing",
-    "minutes": 280,
+    "minutes": 295,
     "purge_g": 0.0,
     "grams": {
-     "2": 187.2
+     "2": 190.3
     },
     "colour_changes": 0,
     "objects": [
@@ -526,11 +528,11 @@
    {
     "plate": 2,
     "name": "Weekday housing",
-    "minutes": 266,
+    "minutes": 279,
     "purge_g": 0.7,
     "grams": {
      "1": 1.0,
-     "2": 173.4
+     "2": 173.3
     },
     "colour_changes": 3,
     "objects": [
@@ -726,28 +728,30 @@
    {
     "plate": 1,
     "name": "Fit test (print first)",
-    "minutes": 132,
-    "purge_g": 19.8,
+    "minutes": 156,
+    "purge_g": 25.7,
     "grams": {
-     "1": 17.6,
-     "2": 25.4
+     "1": 22.8,
+     "2": 24.8
     },
-    "colour_changes": 61,
+    "colour_changes": 80,
     "objects": [
      "Core slice",
      "Tile slice",
      "Stub",
-     "Wall slice"
+     "Wall slice",
+     "Rail",
+     "Groove"
     ],
     "warning": ""
    },
    {
     "plate": 2,
     "name": "Month housing",
-    "minutes": 273,
+    "minutes": 277,
     "purge_g": 0.0,
     "grams": {
-     "2": 184.0
+     "2": 186.5
     },
     "colour_changes": 0,
     "objects": [
@@ -758,10 +762,10 @@
    {
     "plate": 3,
     "name": "Lids 1 of 2",
-    "minutes": 140,
+    "minutes": 139,
     "purge_g": 0.0,
     "grams": {
-     "2": 86.5
+     "2": 86.4
     },
     "colour_changes": 0,
     "objects": [
@@ -773,10 +777,10 @@
    {
     "plate": 4,
     "name": "Lids 2 of 2",
-    "minutes": 77,
+    "minutes": 76,
     "purge_g": 0.0,
     "grams": {
-     "2": 38.6
+     "2": 38.5
     },
     "colour_changes": 0,
     "objects": [
@@ -787,10 +791,10 @@
    {
     "plate": 5,
     "name": "Drums",
-    "minutes": 820,
+    "minutes": 816,
     "purge_g": 0.0,
     "grams": {
-     "2": 434.3
+     "2": 433.7
     },
     "colour_changes": 0,
     "objects": [
@@ -804,7 +808,7 @@
    {
     "plate": 6,
     "name": "Caps, knobs and foot 1 of 2",
-    "minutes": 409,
+    "minutes": 396,
     "purge_g": 32.1,
     "grams": {
      "1": 108.0,
@@ -832,7 +836,7 @@
     "minutes": 59,
     "purge_g": 0.0,
     "grams": {
-     "2": 46.6
+     "2": 46.1
     },
     "colour_changes": 0,
     "objects": [
@@ -885,11 +889,11 @@
    {
     "plate": 1,
     "name": "Date housing",
-    "minutes": 281,
+    "minutes": 303,
     "purge_g": 0.7,
     "grams": {
      "1": 0.8,
-     "2": 186.4
+     "2": 189.8
     },
     "colour_changes": 3,
     "objects": [
@@ -900,11 +904,11 @@
    {
     "plate": 2,
     "name": "Weekday housing",
-    "minutes": 262,
+    "minutes": 274,
     "purge_g": 0.7,
     "grams": {
      "1": 0.9,
-     "2": 173.4
+     "2": 173.3
     },
     "colour_changes": 3,
     "objects": [
@@ -1038,10 +1042,10 @@
    {
     "plate": 1,
     "name": "Date housing",
-    "minutes": 280,
+    "minutes": 299,
     "purge_g": 0.0,
     "grams": {
-     "2": 187.0
+     "2": 190.3
     },
     "colour_changes": 0,
     "objects": [
@@ -1052,7 +1056,7 @@
    {
     "plate": 2,
     "name": "Weekday housing",
-    "minutes": 262,
+    "minutes": 277,
     "purge_g": 0.7,
     "grams": {
      "1": 0.9,

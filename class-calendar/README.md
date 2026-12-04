@@ -4,7 +4,7 @@ A turn-and-click calendar for a classroom, read top to bottom: "I dag er / manda
 
 ![The calendar standing on its foot](docs/images/calendar.png)
 
-- **One slim column:** three rows screwed together. The weekday is on top with "I dag er" above it, then the date with "den" above it, then the month.
+- **One slim column:** three rows that slide together. The weekday is on top with "I dag er" above it, then the date with "den" above it, then the month.
 - **Drums with tiles:** each row has a drum behind a window. Each drum is a prism whose faces carry slide-in tiles, each with its word inlaid flush in a second colour. Each weekday has its own colour: Monday green, Tuesday purple, Wednesday orange, Thursday blue, Friday yellow, Saturday pink and Sunday red, lettered in white or charcoal, whichever reads better on it.
 - **Knobs:** the weekday and month have a knob on each side, so a child can turn from either side. The date's two digits are two drums, each with its own knob: the left knob turns the left digit. The tens show blank, 1, 2 or 3, so the 5th reads "5.", not "05.".
 - **Wall or table:** two keyholes in the back hang it on a wall. A foot folds out of the back of the bottom row and locks square, so the column stands on a table and a push on a knob can't tip it over. On the wall, the foot folds flat into the back.
@@ -12,13 +12,8 @@ A turn-and-click calendar for a classroom, read top to bottom: "I dag er / manda
 ## What you need
 
 - The mechanism file and one language file for your printer (below), and PLA in warm white, charcoal and the seven weekday colours.
-- 14 M3 × 10 pan-head screws: 12 hold the rows' back lids, 2 are the foot's pivots.
-- 8 M3 × 12 socket-head (hex) screws join the rows.
-- 6 M3 × 35 pan-head screws hold the knobs on the drums.
-- A 2.5 mm L-shaped hex key, to join the rows from inside.
+- No screws: it is all PLA, and the parts slide, snap and click together. A small flat screwdriver helps to open a lid again.
 - To hang it: two wall screws with heads up to 9 mm across and shanks up to 4 mm, standing 22 to 24 mm out of the wall: the heads go through the keyholes in the top row's lid and rest inside the row, just in front of it.
-
-The screws cut their own thread in the plastic.
 
 ## Pick the files
 
@@ -34,7 +29,7 @@ Every file uses Bambu PLA Basic, the stock 0.20 mm Standard profile and the text
 - **Mechanism:** charcoal for the month row's housing, the lids, drums, caps, coupler and foot, warm white for the knobs. It also holds the tens tiles, which are the same in every language. Plate 1 is the [fit test](#fit-test).
 - **Language:** the weekday and date rows' housings, with "I dag er" and "den" (or "Today is") inlaid in warm white, and the weekday, units and month tiles. No plate uses more than four filaments, so each one fits an AMS lite. The weekday tiles are spread over several plates for that reason, grouped by lettering colour.
 
-The back lids carry the springs that make the click, and PETG keeps its spring better than PLA does over the years. If you have PETG in charcoal, print the lids in it.
+The springs, the click tongues and the lid latches, bend only a little, so PLA keeps them springy.
 
 ## Fit test
 
@@ -45,17 +40,18 @@ Print it first, in the filament you'll use for the drums and knobs.
 | Tile slice in the core slice | The tile slides into each slot with light friction and doesn't fall out. | `SLOT_CLR` |
 | Stub's hex in the core slice | The hex slides in without forcing and doesn't wobble. | `HEX_CLR` |
 | Stub's neck in the wall slice | The neck turns freely in the slot without rattling. | `NECK_CLR` |
+| Rail in the groove | The rail slides in from the groove's open end with light friction and doesn't wobble. | `RAIL_CLR` |
 
 If anything is wrong, change that setting at the top of [`class-calendar.py`](class-calendar.py) and rebuild (see [Rebuilding](#rebuilding-the-print-files)).
 
 ## Assembly
 
-1. **Rows:** stand the month row's housing on a table, the date row's on it and the weekday row's on top, fronts flush. From inside each lower housing, through its open back, drive four M3 × 12 socket-head screws up through its top wall into the row above. They sit in the corners next to the side walls, where an L-shaped hex key reaches them.
+1. **Rows:** stand the month row's housing on a table. Slide the date row's housing onto it from behind, its grooves over the rails in the month row's top corners, until the fronts line up. Slide the weekday row's onto the date row's the same way.
 2. **Tiles:** slide each tile into its drum's slot from the cap end, in order. The next day, date or month goes on the face below the current one. Push the cap's key into the core, which locks the tiles in.
-3. **Knobs:** push a knob's hex into the drum's end and fix it with an M3 × 35 screw through the knob. The weekday and month drums get a knob at each end, through the cap at the cap end. For the date, push the coupler's hex through the tens drum's cap, put a knob on each drum's other end, then slide the coupler's pin into the units drum's cap.
-4. **Drums:** lower each drum, with its knobs on, into its row from behind, the knobs' necks down the slots in the side walls.
-5. **Lids:** put each lid in, its tabs down into the slots above the necks and its noses against the cam rings, and screw it to the housing with four M3 × 10 screws.
-6. **Foot:** lay the foot in the recess behind the bottom row's lid and fix it with an M3 × 10 screw through each side wall. Don't overtighten: the foot has to swing.
+3. **Knobs:** push a knob's hex into each end of the weekday and month drums, through the cap at the cap end. For the date, push the coupler's hex through the tens drum's cap and its pin into the units drum's cap, then a knob into each drum's other end.
+4. **Drums:** lower each drum, with its knobs on, into its row from behind: the knobs' necks go down the slots in the side walls, their collars inside the walls and their grips outside. The walls now hold the knobs on.
+5. **Lids:** push each lid in, its tabs down into the slots above the necks and its noses against the cam rings, until its latches click into the walls. A lid also locks the row it closes onto the row below. To take a lid out again, push each latch's free end inward with a small flat screwdriver, through the slot beside it, and pull.
+6. **Foot:** push the foot into the recess behind the bottom row's lid, pins first, until its pins click into the holes in the side walls.
 
 To set the calendar, turn a knob's front edge up for the next word, down for the one before.
 

@@ -3,12 +3,13 @@
 Three rows screw together into a column: the weekday, the date (its two digits on one axle) and
 the month. Each drum is a prism whose flat faces carry slide-in tiles, printed face down with
 their word inlaid flush in a second colour. Knobs outside the side walls turn the drums: a
-knob's stub passes through a slot in the wall into a hex socket in the drum's hub, and an M3
-screw through the knob holds it there, so the knobs, the drum and its cap turn as one. Next to
+knob's stub passes through a slot in the wall into a hex socket in the drum's hub; a collar on
+the stub inside the wall keeps the knob on, so the knobs, the drum and its cap turn as one. Next to
 the drum's cam end, a wavy cam ring turns with it; a tongue cut in the row's back lid presses a
 nose into the cam's valleys, which gives the quiet click and lines each face up with the window.
 A foot folds out of the bottom row's back so the column stands on a table; keyholes in the top
-row's lid hang it on a wall.
+row's lid hang it on a wall. Everything is printed in PLA and goes together without screws: the
+rows slide together on dovetails, the lids snap in, and the foot snaps onto its pivots.
 
 Module coordinates, in millimetres: X runs along the axle (left to right as you face the
 calendar), Y is up and Z points at the viewer, with the axle on the X axis. The face showing in
@@ -82,7 +83,6 @@ HEX_AF = 10.0  # hex key across its flats
 HEX_CLR = 0.15  # hex key in its socket, per side
 KEY_L = 10.0  # hex key length, into the drum's end
 SOCKET_DEPTH = KEY_L + 0.5  # socket depth from the drum's end face, past the key's tip
-PILOT_DEPTH = 10.0  # M3 pilot beyond each socket
 MOUTH = 0.4  # chamfer on hole mouths that print on the bed, against elephant's foot
 CAP_T = 2.5  # end cap, which locks the tiles in
 CAP_OVER = 0.6  # cap radius beyond the core's flat faces: it covers the dovetail slots
@@ -104,35 +104,50 @@ KNOB_GROOVES = 24
 KNOB_GROOVE_R = 2.2
 NECK_D = 12.0  # the stub's round neck, which turns in the side wall's slot
 NECK_CLR = 0.2  # neck in its slot, per side
-KNOB_SCREW = 35.0  # M3 x 35 from the knob's face into the hub
-SCREW_BITE = 8.0  # the knob screw's thread in the hub, past the key's tip
+COLLAR_D = 18.0  # the stub's collar inside the side wall: it keeps the knob on, and the drum's cap
+COLLAR_CONE = (COLLAR_D - NECK_D) / 2  # its wall side is a 45 degree cone down to the neck, so it prints face down
 
 # Housing, lid and the rows' joints
 WIDTH = 168.0  # every row's outside width: a housing prints face down within an A1 mini's 168 mm usable bed
 WALL = 3.0  # side, top and bottom walls
 FRONT_T = 3.0  # front plate
 LID_T = 3.0  # back lid
-RIM = 8.0  # the walls go on behind the lid: room for the tongues to flex, and for the folded foot
+RIM = 8.0  # the walls go on behind the lid: room for the tongues and latches to flex, and for the folded foot
 LID_CLR = 0.3  # lid to the walls round it, per side
 CLR_FRONT = 1.2  # drum corners to the front plate
 CLR_BACK = 1.5  # drum corners to the top, bottom and lid
 AXIAL_CLR = 0.4  # between drums sharing an axle
-END_GAP = 8.5  # drum ends to the side walls: the screw bosses stand in these corners, clear of the drum's path as it drops in from behind
-BOSS_W = END_GAP - 0.5  # the corner bosses' width along the axle
+END_GAP = 8.5  # drum ends to the side walls: the joints and lid seats stand in these corners, clear of the drum's path as it drops in from behind
+BOSS_W = END_GAP - 0.5  # the corner blocks' width along the axle
 WINDOW_CHAMFER = 2.0  # leaves a 1 mm edge round the window
 WINDOW_MARGIN = 2.5  # core's ends to the window's ends
 MERGE_WINDOWS = 15.0  # windows of drums on one axle closer than this become one
 CORNER_R = 6.0  # the column's outside corners: with the inside's 1 mm corners, the wall stays 2 mm thick there
 INNER_R = 1.0  # the inside's corners: small, so they stay out of the drum's sweep
 EDGE_CHAMFER = 1.2  # front perimeter: where rows meet, the chamfers make a groove
-SCREW_PILOT = 2.6  # M3 screws cut their own thread in the plastic
-SCREW_CLEAR = 3.4
-SCREW_HEAD = 6.4  # pocket for an M3 pan head
-BOSS_R = 4.0
-LID_BOSS_H = 10.0  # lid screw bosses, from the lid toward the front (M3 x 10)
-LID_BOSS_D = 6.0  # how far a lid boss stands off the top or bottom wall
-JOINT_BOSS_H = 8.0  # joint bosses up from a row's bottom wall: M3 x 12 from inside the row below
-JOINT_X = WIDTH / 2 - WALL - BOSS_W / 2  # joint screws either side of the middle, in the corners beyond the drums' ends
+SEAT_H = 4.0  # lid seats in the corners, from the lid toward the front: the lid rests on them
+SEAT_D = 4.0  # how far a seat stands off the top or bottom wall
+
+# The rows' joints: a dovetail rail on a row's top face in each corner beyond the drums' ends
+# slides into a groove in a block in the row above, from behind. The row above's lid then stops
+# the rail sliding back out.
+RAIL_W = 3.0  # rail width at its root
+RAIL_FLARE = 30.0  # dovetail side angle, degrees: within 45 degrees of vertical as printed
+RAIL_TIP = 2.0  # the dovetailed height, above the row above's bottom wall
+RAIL_CLR = 0.2  # rail in its groove, per side
+RAIL_X = 3.6  # the rail's middle in from the side wall's inside face
+RAIL_STOP = 7.5  # the rails stop this far behind the front, the rows' fronts lined up, before a 45 degree nose
+BLOCK_ROOF = 1.7  # material over the groove
+
+# Lid latches: a beam along the lid's top and bottom edges, cut free on three sides, flexes in the
+# lid's own plane, the way printed PLA bends best; the barb on its free end snaps into a pocket in
+# the wall.
+LATCH_L = 28.0
+LATCH_B = 2.0  # beam width, the way it flexes
+LATCH_SLOT = 1.8  # wider than the barb's travel, so the beam never bottoms out
+LATCH_BARB = 1.2  # how far the barb reaches into the wall
+LATCH_BARB_W = 6.0
+LATCH_CLR = 0.2
 
 # Detent tongue, cut in the back lid
 TONGUE_LEN = 30.0
@@ -146,11 +161,14 @@ NOSE_DEPTH = 5.0  # nose size across the cam, along Y
 KEYHOLE_HEAD = 9.0  # keyhole entry, for a wall screw's head
 KEYHOLE_SLOT = 4.2  # slot the screw's shank slides up
 KEYHOLE_RISE = 10.0
-KEYHOLE_X = 25.0  # keyholes either side of the middle, between the lid screws
+KEYHOLE_X = 25.0  # keyholes either side of the middle, clear of the latches
 FOOT_T = 6.0
 FOOT_H = 92.0  # pivot to the foot's far end: how far behind the column it reaches
 FOOT_CLR = 0.5  # foot to the side walls, per side
-FOOT_LIFT = 2.5  # the opened foot's underside above the table: it catches the column at once if it tips back
+FOOT_INSET = 0.5  # the folded foot sits this far inside the back, so its pivot holes stay closed at the back edge
+PIVOT_IN = 1.5  # the foot's moulded pivot pins reach this far into the side walls: they snap in as the walls give
+PIVOT_CLR = 0.15  # pin in its hole, per side
+FOOT_LIFT = 5.0  # the opened foot's underside above the table: it catches the column soon if it tips back, and its pivot holes stay clear of the rounded corner
 TAIL_RELIEF = 0.5  # the tail's lid-side half is this much shorter, so it swings clear of the lid
 
 
@@ -172,14 +190,14 @@ def xz_prism(points, y0, length):
     return bd.extrude(face, amount=length, dir=(0, 1, 0))
 
 
+def xy_prism(points, z0, length):
+    """Extrude a closed outline given as (x, y) points along +Z from z0."""
+    return bd.extrude(bd.Plane.XY.offset(z0) * bd.Polygon(*points, align=None), amount=length)
+
+
 def x_cylinder(radius, x0, length, y=0.0, z=0.0):
     """A cylinder along X from x0."""
     return bd.Pos(x0 + length / 2, y, z) * bd.Rot(0, 90, 0) * bd.Cylinder(radius, length)
-
-
-def y_cylinder(radius, y0, length, x=0.0, z=0.0):
-    """A cylinder along Y from y0."""
-    return bd.Pos(x, y0 + length / 2, z) * bd.Rot(90, 0, 0) * bd.Cylinder(radius, length)
 
 
 def column(x, y, z0, height, radius):
@@ -387,13 +405,11 @@ def core_tube(drum, length, floor=0.0):
 
 def socket(x_face, inward, kind):
     """The hole a key or pin enters through an end face at x_face, going `inward` (+1 or -1)
-    along X: a hex socket and the M3 pilot beyond it, or a round bearing for the coupler pin."""
+    along X: a hex socket, or a round bearing for the coupler pin."""
     lo, hi = sorted((x_face - inward, x_face + inward * SOCKET_DEPTH))
     if kind == "bearing":
         return x_cylinder(PIN_BORE / 2, lo, hi - lo)
-    hole = hex_prism(HEX_AF + 2 * HEX_CLR, lo, hi - lo)
-    lo, hi = sorted((x_face + inward * (SOCKET_DEPTH - 0.01), x_face + inward * (SOCKET_DEPTH + PILOT_DEPTH)))
-    return hole + x_cylinder(SCREW_PILOT / 2, lo, hi - lo)
+    return hex_prism(HEX_AF + 2 * HEX_CLR, lo, hi - lo)
 
 
 def core(drum, cap_end="knob"):
@@ -423,27 +439,25 @@ def cap(drum, cap_end="knob"):
     return body - hex_prism(HEX_AF + 2 * HEX_CLR + 2 * MOUTH, -CAP_T - 1, 1 + MOUTH)
 
 
-NECK_LEN = END_GAP + WALL + KNOB_GAP  # drum end face to the knob
-COUNTERBORE = KNOB_W + NECK_LEN + KEY_L + SCREW_BITE - KNOB_SCREW  # the screw head's pocket in the knob
-
-
 def knob():
     """A knob and its stub, in stub coordinates: the drum's end face on x = 0, the knob outward
-    along +X. The hex key enters the drum's socket, the neck turns in the side wall's slot, and
-    the screw through the middle holds it to the drum. It prints face down."""
-    assert 3.0 <= COUNTERBORE <= KNOB_W - 3.0, f"knob counterbore {COUNTERBORE:.1f} mm"
-    key = hex_prism(HEX_AF, -KEY_L, KEY_L + 0.01)
+    along +X. The hex key enters the drum's socket; the collar sits inside the side wall, the neck
+    turns in the wall's slot, and the grip is outside: the wall holds the knob on. It prints face
+    down."""
+    wall_in = END_GAP  # the side wall's inside face
+    key = hex_prism(HEX_AF, -KEY_L, KEY_L + AXIAL_CLR + 0.01)
     key = bd.chamfer(key.faces().sort_by(bd.Axis.X)[0].edges(), 0.6)  # a lead-in at its tip
-    neck = x_cylinder(NECK_D / 2, 0, NECK_LEN + 0.01)
-    grip = x_cylinder(KNOB_D / 2, NECK_LEN, KNOB_W)
+    a, b = AXIAL_CLR, wall_in - AXIAL_CLR  # the collar's faces, clear of the drum and the wall
+    collar = x_cylinder(COLLAR_D / 2, a, b - a - COLLAR_CONE)
+    collar += bd.Pos(b - COLLAR_CONE, 0, 0) * bd.Rot(0, 90, 0) * bd.Cone(
+        COLLAR_D / 2, NECK_D / 2, COLLAR_CONE, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN))
+    outer = wall_in + WALL + KNOB_GAP  # the grip's inner face
+    neck = x_cylinder(NECK_D / 2, b - 0.01, outer - b + 0.02)
+    grip = x_cylinder(KNOB_D / 2, outer, KNOB_W)
     grip = bd.chamfer(grip.edges().filter_by(bd.GeomType.CIRCLE), KNOB_CHAMFER)
-    grip = grip.cut(*[bd.Rot(360 * i / KNOB_GROOVES, 0, 0) * x_cylinder(KNOB_GROOVE_R, NECK_LEN - 1, KNOB_W + 2, z=KNOB_D / 2)
+    grip = grip.cut(*[bd.Rot(360 * i / KNOB_GROOVES, 0, 0) * x_cylinder(KNOB_GROOVE_R, outer - 1, KNOB_W + 2, z=KNOB_D / 2)
                       for i in range(KNOB_GROOVES)])
-    body = key + neck + grip
-    outer = NECK_LEN + KNOB_W
-    body -= x_cylinder(SCREW_CLEAR / 2, -KEY_L - 1, outer + KEY_L + 2)
-    body -= x_cylinder(SCREW_HEAD / 2, outer - COUNTERBORE, COUNTERBORE + 1)
-    return finish(body, "Knob", WHITE)
+    return finish(key + collar + neck + grip, "Knob", WHITE)
 
 
 def coupler():
@@ -541,10 +555,17 @@ class Module:
         return (self.window_h / 2 + WINDOW_CHAMFER + self.outer_h / 2 - EDGE_CHAMFER) / 2
 
     @cached_property
-    def lid_bosses(self):
-        """(x, y) of the lid screws, in short bosses in the four back corners beyond the drum's ends."""
-        y = self.inner_half - LID_BOSS_D / 2
-        return [(x, sy * y) for x in (self.x_left + BOSS_W / 2, self.x_right - BOSS_W / 2) for sy in (-1, 1)]
+    def rails(self):
+        """x of the two rails or grooves joining this row to the next, in the corners beyond the
+        drum's ends."""
+        return [self.x_left + RAIL_X, self.x_right - RAIL_X]
+
+    @cached_property
+    def latch_x(self):
+        """(fixed end, free end) of the lid latches along X."""
+        strain = 3 * LATCH_B * (LATCH_BARB + LATCH_CLR) / (2 * LATCH_L ** 2)
+        assert strain < 0.01, f"latch strain {strain:.2%}: too much for PLA"
+        return self.x_mid - LATCH_L / 2, self.x_mid + LATCH_L / 2
 
     @cached_property
     def keyholes(self):
@@ -623,27 +644,42 @@ class Layout:
         m = self.rows[i]
         return bd.Pos(WIDTH / 2 - m.x_mid, self.bottoms[i] + m.outer_h / 2, -m.front_out)
 
-    @cached_property
-    def joints(self):
-        """(x, z) of the screws joining each pair of rows, in calendar coordinates: in the corners
-        beyond the drums' ends, one pair just behind the front plate and one just in front of the
-        shallowest row's lid bosses and their chins."""
-        z_front = -FRONT_T - BOSS_R + 0.5
-        z_back = max(-m.front_out + m.z_lid for m in self.rows) + LID_BOSS_H + LID_BOSS_D + BOSS_R + 2
-        return [(WIDTH / 2 + sx * JOINT_X, z) for sx in (-1, 1) for z in (z_front, z_back)]
-
-    def joints_in(self, i):
-        """The joints in row i's coordinates: (x, z)."""
-        m = self.rows[i]
-        return [(x - WIDTH / 2 + m.x_mid, z + m.front_out) for x, z in self.joints]
+    def rail_span(self, i):
+        """(z back, z front) of the rails on row i's top face, in calendar coordinates: from just
+        in front of the row above's lid, which stops them sliding back, to RAIL_STOP behind the
+        front."""
+        above = self.rows[i + 1]
+        return above.z_lid - above.front_out + 0.1, -RAIL_STOP
 
 
 def corner_prism(m, x, points):
-    """A boss's (y, z) outline, extruded across the corner beyond the drum's end that holds x,
-    from just inside the side wall to the drum's end less a clearance."""
+    """A (y, z) outline, extruded across the corner beyond the drum's end that holds x, from just
+    inside the side wall to the drum's end less a clearance."""
     if x < m.x_mid:
         return yz_prism(points, m.x_left - 0.5, BOSS_W + 0.5)
     return yz_prism(points, m.x_right - BOSS_W, BOSS_W + 0.5)
+
+
+def rail(x, y_root, z_back, z_front, grow=0.0, tip_extra=0.0, below=0.01):
+    """A rail standing on a row's top face at y_root (or, grown, its groove), from z_back to
+    z_front, then a 45 degree nose so it prints without support, as it stands out of a wall that
+    prints upright."""
+    profile = rail_profile(x, y_root, grow, tip_extra, below)
+    h = WALL + RAIL_TIP + tip_extra + below
+    body = xy_prism(profile, z_back, z_front + h - z_back)
+    wedge = [(y_root - below - 1, z_back - 1), (y_root + h + 1, z_back - 1), (y_root + h + 1, z_front - 1),
+             (y_root - below - 1, z_front + h + 1)]
+    return body & yz_prism(wedge, x - 10, 20)
+
+
+def rail_profile(x, y_root, grow=0.0, tip_extra=0.0, below=0.01):
+    """(x, y) outline of a rail standing on a row's top face at y_root (or, grown, of its groove):
+    straight through the row above's bottom wall, then dovetailed inside its corner block."""
+    flare = RAIL_TIP * tan(RAIL_FLARE * pi / 180)
+    w = RAIL_W / 2 + grow
+    y1 = y_root + WALL
+    y2 = y1 + RAIL_TIP + tip_extra
+    return [(x - w, y_root - below), (x + w, y_root - below), (x + w, y1), (x + w + flare, y2), (x - w - flare, y2), (x - w, y1)]
 
 
 def housing(layout, i, language=None):
@@ -656,27 +692,36 @@ def housing(layout, i, language=None):
     outer = bd.chamfer(outer.faces().sort_by(bd.Axis.Z)[-1].outer_wire().edges(), EDGE_CHAMFER)
     cavity = bd.extrude(bd.Plane.XY.offset(z_back - 1) * m.outline(WALL), amount=m.front_in - z_back + 1)
     shell = outer - cavity
-    # Lid screw bosses, from the lid toward the front, each with a 45 degree chin below it as
-    # printed that runs into its wall.
-    d = LID_BOSS_D
-    for x, y in m.lid_bosses:
-        s = 1 if y > 0 else -1
-        w = s * m.inner_half  # the wall's inside face
-        chin = [(w + s * 0.5, m.z_lid), (w - s * d, m.z_lid), (w - s * d, m.z_lid + LID_BOSS_H), (w + s * 0.5, m.z_lid + LID_BOSS_H + d + 0.5)]
-        shell += corner_prism(m, x, chin) - column(x, y, m.z_lid - 1, LID_BOSS_H - 1, SCREW_PILOT / 2)
-    # The joints: holes in the top wall for screws driven up from inside this row, and bosses in
-    # the bottom wall for those of the row below.
+    # Lid seats in the corners the rail blocks don't take, each with a 45 degree chin below it as
+    # printed that runs into its wall: the lid rests on them.
+    for x in (m.x_left + BOSS_W / 2, m.x_right - BOSS_W / 2):
+        for s in (1, -1) if i == 0 else (1,):
+            w = s * m.inner_half  # the wall's inside face
+            chin = [(w + s * 0.5, m.z_lid), (w - s * SEAT_D, m.z_lid), (w - s * SEAT_D, m.z_lid + SEAT_H),
+                    (w + s * 0.5, m.z_lid + SEAT_H + SEAT_D + 0.5)]
+            shell += corner_prism(m, x, chin)
     bottom = -m.outer_h / 2
-    for x, z in layout.joints_in(i):
-        # A boss stands up off the bottom wall, with a 45 degree chin below it as printed (toward
-        # +Z) that runs back into the wall; the front ones' chins end in the front plate.
-        wall_in, boss_h, r = -m.inner_half, JOINT_BOSS_H, BOSS_R
-        boss = [(wall_in - 0.5, z - r), (wall_in + boss_h, z - r), (wall_in + boss_h, z + r), (wall_in - 0.5, z + r + boss_h + 0.5)]
-        if i > 0:
-            post = corner_prism(m, x, boss) & slab(m.x_left - WALL, m.x_right + WALL, bottom - 1, 0, z_back, m.front_in + 1)
-            shell += post - y_cylinder(SCREW_PILOT / 2, bottom - 1, WALL + boss_h, x=x, z=z)
-        if i < len(layout.rows) - 1:
-            shell -= y_cylinder(SCREW_CLEAR / 2, m.outer_h / 2 - WALL - 1, WALL + 2, x=x, z=z)
+    if i > 0:
+        # Blocks in the bottom corners, from the front plate back to the lid, which also seat it,
+        # with the grooves for the row below's rails: open at the back, closed at the front.
+        rail_front = layout.rail_span(i - 1)[1] + m.front_out
+        roof = -m.inner_half + RAIL_TIP + 0.3 + BLOCK_ROOF
+        for x in m.rails:
+            block = [(-m.inner_half - 0.5, m.z_lid), (roof, m.z_lid), (roof, m.front_in + 0.5), (-m.inner_half - 0.5, m.front_in + 0.5)]
+            shell += corner_prism(m, x, block)
+            shell -= rail(x, bottom, z_back - 1, rail_front + 0.1, RAIL_CLR, 0.3, 1)
+    if i < len(layout.rows) - 1:
+        zb, zf = layout.rail_span(i)
+        for x in m.rails:
+            shell += rail(x, m.outer_h / 2, zb + m.front_out, zf + m.front_out)
+    # Pockets in the top and bottom walls for the lid's latches.
+    z0 = m.z_lid - LID_T
+    barb_h = 0.8 + LID_CLR + LATCH_BARB  # the barb's height through the lid, its ramp included
+    xb = m.latch_x[1]
+    for s in (1, -1):
+        w = s * m.inner_half
+        shell -= slab(xb - LATCH_BARB_W - 0.5, xb + 0.5, *sorted((w - s * 0.01, w + s * (LATCH_BARB + LATCH_CLR))),
+                      z0 - LATCH_CLR, z0 + barb_h + LATCH_CLR)
     # Windows, with a 45 degree chamfer that opens toward the viewer.
     h = m.window_h
     for start, end in m.windows:
@@ -692,11 +737,17 @@ def housing(layout, i, language=None):
         shell -= x_cylinder(half, x0, WALL + 2)
     if m.foot:
         # The foot folds into the rim behind the lid: open the bottom wall there so it can swing
-        # out, and drill the side walls for its pivot screws.
-        y_p, z_p = m.pivot_y, z_back + FOOT_T / 2
+        # out. Its pins snap into holes in the side walls, over a 45 degree lead-in from the back
+        # edge as the walls give.
+        y_p, z_p = m.pivot_y, z_back + FOOT_INSET + FOOT_T / 2
         shell -= slab(m.x_left, m.x_right, bottom - 1, bottom + WALL + INNER_R + 1, z_back - 1, m.z_lid - LID_T)
-        for x0 in (m.x_left - WALL - 1, m.x_right - 1):
-            shell -= x_cylinder(SCREW_CLEAR / 2, x0, WALL + 2, y=y_p, z=z_p)
+        hole = FOOT_T / 2 + PIVOT_CLR
+        for xw, d in ((m.x_left, -1), (m.x_right, 1)):
+            depth = PIVOT_IN + 0.3
+            shell -= x_cylinder(hole, min(xw, xw + d * depth) - 0.01, depth + 0.02, y=y_p, z=z_p)
+            lead = [(xw - d * 0.01, z_back - 1), (xw + d * depth, z_back - 1), (xw + d * depth, z_back),
+                    (xw - d * 0.01, z_back + depth + 0.01)]
+            shell -= xz_prism(lead, y_p - hole, 2 * hole)
     word = m.label.get(language) if language else None
     if not word:
         return [finish(shell, f"{m.name} housing", CHARCOAL)]
@@ -714,14 +765,25 @@ def keyhole(x, y, z_face, thickness):
 
 
 def lid(layout, i):
-    """A row's back lid, in row coordinates. It sits inside the walls on the lid bosses and prints
-    flat on its outside face. Tabs fill the neck slots down to the necks, and a detent tongue is cut
-    in it behind each cam ring."""
+    """A row's back lid, in row coordinates. It sits inside the walls against the corner seats and
+    blocks, and prints flat on its outside face. Latches on its top and bottom edges snap into the
+    walls, tabs fill the neck slots down to the necks, and a detent tongue is cut in it behind each
+    cam ring."""
     m = layout.rows[i]
     z0 = m.z_lid - LID_T
     plate = bd.extrude(bd.Plane.XY.offset(z0) * m.outline(WALL + LID_CLR), amount=LID_T)
-    for x, y in m.lid_bosses:
-        plate -= column(x, y, z0 - 1, LID_T + 2, SCREW_CLEAR / 2)
+    xa, xb = m.latch_x
+    reach = LID_CLR + LATCH_BARB  # the barb beyond the lid's edge
+    for s in (1, -1):
+        edge = s * (m.inner_half - LID_CLR)
+        # Free the beam: a slot along its inside, and one through the edge at its free end.
+        inner = edge - s * LATCH_B
+        plate -= slab(xa, xb + LATCH_SLOT, *sorted((inner, inner - s * LATCH_SLOT)), z0 - 1, z0 + LID_T + 1)
+        plate -= slab(xb, xb + LATCH_SLOT, *sorted((inner - s * LATCH_SLOT, edge + s)), z0 - 1, z0 + LID_T + 1)
+        # The barb: square at the back, where the pocket holds it, and ramped toward the front, so
+        # pushing the lid in springs it past the wall.
+        barb = [(edge - s * 0.01, z0), (edge + s * reach, z0), (edge + s * reach, z0 + 0.8), (edge - s * 0.01, z0 + 0.8 + reach + 0.01)]
+        plate += yz_prism(barb, xb - LATCH_BARB_W, LATCH_BARB_W)
     # Tabs that fill the neck slots from the lid to the necks.
     # Each joins the lid's edge through the wall, then runs forward inside the slot only, clear of the drum.
     half = NECK_D / 2 + NECK_CLR - 0.15
@@ -756,12 +818,12 @@ def lid(layout, i):
 
 def foot(layout, angle=0.0):
     """The foot, in the bottom row's coordinates: folded into the rim behind its lid (angle 0) or
-    opened by angle degrees. An M3 screw through each side wall, cutting its thread in the foot,
-    is a pivot. Opened square, it lies just above the table behind the column and its short tail
+    opened by angle degrees. A pin moulded on each side snaps into a hole in the side wall: those
+    are its pivots. Opened square, it lies just above the table behind the column and its short tail
     below the pivot meets the lid, which stops it there."""
     m = layout.rows[0]
     z_back = m.front_out - layout.depth
-    y_p, z_p = m.pivot_y, z_back + FOOT_T / 2
+    y_p, z_p = m.pivot_y, z_back + FOOT_INSET + FOOT_T / 2
     tail = (m.z_lid - LID_T) - z_p  # pivot to the lid's back face
     x0, x1 = m.x_left + FOOT_CLR, m.x_right - FOOT_CLR
     body = slab(x0, x1, 0, FOOT_H, -FOOT_T / 2, FOOT_T / 2)
@@ -770,8 +832,11 @@ def foot(layout, angle=0.0):
     # flat on the lid at 90 degrees.
     body += slab(x0, x1, -tail, 0.01, -FOOT_T / 2, 0)
     body += slab(x0, x1, -tail, 0.01, 0, FOOT_T / 2) & x_cylinder(tail - TAIL_RELIEF, x0 - 1, x1 - x0 + 2)
-    for xa, d in ((x0, 1), (x1, -1)):  # pilot holes for the pivot screws
-        body -= x_cylinder(SCREW_PILOT / 2, min(xa, xa + d * 9) - 0.01, 9.02)
+    for xa, d in ((x0, -1), (x1, 1)):  # the pivot pins, chamfered so they ride over the walls
+        reach = FOOT_CLR + PIVOT_IN
+        pin = x_cylinder(FOOT_T / 2, min(xa, xa + d * reach) - 0.01, reach + 0.02)
+        pin = bd.chamfer(pin.faces().sort_by(bd.Axis.X)[0 if d < 0 else -1].edges(), 1.0)
+        body += pin
     # Room for each detent tongue to flex back through the folded foot.
     for p in m.drums:
         tip = p.drum.end - 0.4
@@ -850,27 +915,34 @@ def prints(layout):
 
 def label_prints(layout, language):
     """The housings that carry words, in their print pose: {name: [housing, lettering]}."""
-    return {f"{m.name} housing": on_bed(housing(layout, i, language), FACE_DOWN)
+    # Turned a quarter turn on the bed: across it, with the rails, the date row's housing is too
+    # deep to share an A1 mini's plate with the prime tower; along it, it fits beside the tower.
+    return {f"{m.name} housing": on_bed(housing(layout, i, language), bd.Rot(0, 0, 90) * FACE_DOWN)
             for i, m in enumerate(layout.rows) if m.label}
 
 
-FIT_LENGTH = 12.0
+FIT_LENGTH = 8.0
 
 
 def fit_test():
     """Short pieces of the fits that matter: a core slice with its dovetail slots and hex socket,
-    a plain tile to slide into it, a knob's stub to try in the socket, and a piece of side wall
-    whose slot the stub's neck turns in."""
+    a plain tile to slide into it, a knob's stub with its collar to try in the socket, a piece of
+    side wall whose slot the stub's neck turns in, and a rail with its groove."""
     slice_ = core_tube(WEEKDAY, FIT_LENGTH, floor=2.0) - hex_prism(HEX_AF + 2 * HEX_CLR, -1, FIT_LENGTH + 2)
-    stub = knob() & slab(-KEY_L - 1, NECK_LEN, -KNOB_D, KNOB_D, -KNOB_D, KNOB_D)
+    stub = knob() & slab(-KEY_L - 1, END_GAP + WALL, -KNOB_D, KNOB_D, -KNOB_D, KNOB_D)
     half = NECK_D / 2 + NECK_CLR
     wall = slab(0, WALL, -15, 15, -20, 15) - yz_prism([(-half, -21), (half, -21), (half, 0), (-half, 0)], -1, WALL + 2)
     wall -= x_cylinder(half, -1, WALL + 2)
+    rail = slab(-6, 6, -2, 0, 0, 2 * FIT_LENGTH) + xy_prism(rail_profile(0, 0), 0, 2 * FIT_LENGTH)
+    top = WALL + RAIL_TIP + 0.3 + BLOCK_ROOF
+    groove = slab(-6, 6, 0, top, 0, 2 * FIT_LENGTH) - xy_prism(rail_profile(0, 0, RAIL_CLR, 0.3, 1), -1, 2 * FIT_LENGTH + 2)
     return {
         "Core slice": on_bed([finish(slice_, "Core slice", CHARCOAL)], END_DOWN),
         "Tile slice": on_bed([finish(tile_shape(WEEKDAY, FIT_LENGTH), "Tile slice", CHARCOAL)], FACE_DOWN),
         "Stub": on_bed([finish(stub, "Stub", WHITE)], END_DOWN),
         "Wall slice": on_bed([finish(wall, "Wall slice", CHARCOAL)], BOSS_UP),
+        "Rail": on_bed([finish(rail, "Rail", CHARCOAL)], AS_IS),
+        "Groove": on_bed([finish(groove, "Groove", CHARCOAL)], AS_IS),
     }
 
 
