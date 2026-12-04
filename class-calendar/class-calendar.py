@@ -744,6 +744,10 @@ def lid(layout, i):
         plate += slab(*nose, -tip_r, tip_r, z0 + TONGUE_T - 0.01, z_tip - tip_r)
         plate += x_cylinder(tip_r, nose[0], nose[1] - nose[0], z=z_tip - tip_r)
     if i == len(layout.rows) - 1:
+        # The wall screws' heads go through the keyholes and rest just in front of this lid. The
+        # README gives the screws' standoff from the wall: keep it in step.
+        standoff = layout.depth - (m.front_out - m.z_lid)
+        assert 21 < standoff < 22, f"wall screw heads now sit {standoff:.1f} mm out: update the README"
         for x, y in m.keyholes:
             plate -= keyhole(x, y, z0, LID_T)
     return finish(plate, f"{m.name} lid", CHARCOAL)

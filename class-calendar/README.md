@@ -16,7 +16,7 @@ A turn-and-click calendar for a classroom, read top to bottom: "I dag er / manda
 - 8 M3 × 12 pan-head screws join the rows.
 - 6 M3 × 35 pan-head screws hold the knobs on the drums.
 - A short (stubby) screwdriver, to join the rows from inside.
-- To hang it: two wall screws with heads up to 9 mm across and shanks up to 4 mm, standing 12 to 14 mm out of the wall: the heads sit inside the top row, behind its lid.
+- To hang it: two wall screws with heads up to 9 mm across and shanks up to 4 mm, standing 22 to 24 mm out of the wall: the heads go through the keyholes in the top row's lid and rest inside the row, just in front of it.
 
 The screws cut their own thread in the plastic.
 
