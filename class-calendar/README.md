@@ -13,9 +13,9 @@ A turn-and-click calendar for a classroom, read top to bottom: "I dag er / manda
 
 - The mechanism file and one language file for your printer (below), and PLA in warm white, charcoal and the seven weekday colours.
 - 14 M3 × 10 pan-head screws: 12 hold the rows' back lids, 2 are the foot's pivots.
-- 8 M3 × 12 pan-head screws join the rows.
+- 8 M3 × 12 socket-head (hex) screws join the rows.
 - 6 M3 × 35 pan-head screws hold the knobs on the drums.
-- A short (stubby) screwdriver, to join the rows from inside.
+- A 2.5 mm L-shaped hex key, to join the rows from inside.
 - To hang it: two wall screws with heads up to 9 mm across and shanks up to 4 mm, standing 22 to 24 mm out of the wall: the heads go through the keyholes in the top row's lid and rest inside the row, just in front of it.
 
 The screws cut their own thread in the plastic.
@@ -50,7 +50,7 @@ If anything is wrong, change that setting at the top of [`class-calendar.py`](cl
 
 ## Assembly
 
-1. **Rows:** stand the month row's housing on a table, the date row's on it and the weekday row's on top, fronts flush. From inside each lower housing, through its open back, drive four M3 × 12 screws up through its top wall into the row above.
+1. **Rows:** stand the month row's housing on a table, the date row's on it and the weekday row's on top, fronts flush. From inside each lower housing, through its open back, drive four M3 × 12 socket-head screws up through its top wall into the row above. They sit in the corners next to the side walls, where an L-shaped hex key reaches them.
 2. **Tiles:** slide each tile into its drum's slot from the cap end, in order. The next day, date or month goes on the face below the current one. Push the cap's key into the core, which locks the tiles in.
 3. **Knobs:** push a knob's hex into the drum's end and fix it with an M3 × 35 screw through the knob. The weekday and month drums get a knob at each end, through the cap at the cap end. For the date, push the coupler's hex through the tens drum's cap, put a knob on each drum's other end, then slide the coupler's pin into the units drum's cap.
 4. **Drums:** lower each drum, with its knobs on, into its row from behind, the knobs' necks down the slots in the side walls.
