@@ -174,8 +174,8 @@ def check_insertion(layout):
         r, n = m.radius, design.NECK_D / 2
         z_back = m.front_out - layout.depth
         path = design.x_cylinder(r, x0, x1 - x0) + design.slab(x0, x1, -r, r, z_back - 1, 0)
-        # The knobs' necks cross the gaps to the side walls.
-        wall0, wall1 = m.x_left + 0.01, m.x_right - 0.01
+        # The knobs' necks cross the gaps and pass down the slots in the side walls.
+        wall0, wall1 = m.x_left - design.WALL - 1, m.x_right + design.WALL + 1
         path += design.x_cylinder(n, wall0, wall1 - wall0) + design.slab(wall0, wall1, -n, n, z_back - 1, 0)
         clash = (design.housing(layout, i)[0] & path).volume
         if clash > 1e-3:
