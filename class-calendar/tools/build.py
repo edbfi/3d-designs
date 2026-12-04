@@ -165,10 +165,28 @@ def check_foot(layout):
         raise RuntimeError("the foot doesn't stop at 90 degrees")
 
 
+def check_insertion(layout):
+    """Each row's drum, with its knobs on, drops into its housing from behind: nothing of the
+    housing stands in the drum's path or its sweep."""
+    for i, m in enumerate(layout.rows):
+        x0 = min(min(p.span(-design.CAP_T, p.drum.end)) for p in m.drums)
+        x1 = max(max(p.span(-design.CAP_T, p.drum.end)) for p in m.drums)
+        r, n = m.radius, design.NECK_D / 2
+        z_back = m.front_out - layout.depth
+        path = design.x_cylinder(r, x0, x1 - x0) + design.slab(x0, x1, -r, r, z_back - 1, 0)
+        # The knobs' necks cross the gaps to the side walls.
+        wall0, wall1 = m.x_left + 0.01, m.x_right - 0.01
+        path += design.x_cylinder(n, wall0, wall1 - wall0) + design.slab(wall0, wall1, -n, n, z_back - 1, 0)
+        clash = (design.housing(layout, i)[0] & path).volume
+        if clash > 1e-3:
+            raise RuntimeError(f"{m.name}: the housing stands in the drum's path ({clash:.2f} mm3)")
+
+
 def project_in_child(product, printer, build):
     layout = design.Layout(tuple(design.modules()))
     if product == "mechanism":
         check_foot(layout)
+        check_insertion(layout)
     return as_data(make_project(layout, product, printer, build))
 
 

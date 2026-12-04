@@ -104,7 +104,7 @@ KNOB_GROOVES = 24
 KNOB_GROOVE_R = 2.2
 NECK_D = 12.0  # the stub's round neck, which turns in the side wall's slot
 NECK_CLR = 0.2  # neck in its slot, per side
-KNOB_SCREW = 25.0  # M3 x 25 from the knob's face into the hub
+KNOB_SCREW = 35.0  # M3 x 35 from the knob's face into the hub
 SCREW_BITE = 8.0  # the knob screw's thread in the hub, past the key's tip
 
 # Housing, lid and the rows' joints
@@ -116,7 +116,9 @@ RIM = 8.0  # the walls go on behind the lid: room for the tongues to flex, and f
 LID_CLR = 0.3  # lid to the walls round it, per side
 CLR_FRONT = 1.2  # drum corners to the front plate
 CLR_BACK = 1.5  # drum corners to the top, bottom and lid
-AXIAL_CLR = 0.4  # drum ends to the side walls, and between drums sharing an axle
+AXIAL_CLR = 0.4  # between drums sharing an axle
+END_GAP = 8.5  # drum ends to the side walls: the screw bosses stand in these corners, clear of the drum's path as it drops in from behind
+BOSS_W = END_GAP - 0.5  # the corner bosses' width along the axle
 WINDOW_CHAMFER = 2.0  # leaves a 1 mm edge round the window
 WINDOW_MARGIN = 2.5  # core's ends to the window's ends
 MERGE_WINDOWS = 15.0  # windows of drums on one axle closer than this become one
@@ -128,10 +130,9 @@ SCREW_CLEAR = 3.4
 SCREW_HEAD = 6.4  # pocket for an M3 pan head
 BOSS_R = 4.0
 LID_BOSS_H = 10.0  # lid screw bosses, from the lid toward the front (M3 x 10)
-LID_BOSS_D = 8.0  # how far a lid boss stands off the top or bottom wall
-LID_BOSS_X = 45.0  # lid screws either side of the middle
-JOINT_BOSS_H = 10.0  # joint bosses up from a row's bottom wall: M3 x 12 from inside the row below
-JOINT_X = WIDTH / 2 - WALL - 12  # joint screws either side of the middle
+LID_BOSS_D = 6.0  # how far a lid boss stands off the top or bottom wall
+JOINT_BOSS_H = 8.0  # joint bosses up from a row's bottom wall: M3 x 12 from inside the row below
+JOINT_X = WIDTH / 2 - WALL - BOSS_W / 2  # joint screws either side of the middle, in the corners beyond the drums' ends
 
 # Detent tongue, cut in the back lid
 TONGUE_LEN = 30.0
@@ -283,8 +284,8 @@ class Drum:
 
 
 # The weekday and the month fill the row's width; the date's two drums share it, cap to cap.
-FULL_LENGTH = WIDTH - 2 * WALL - 2 * AXIAL_CLR - CAP_T - CAM_T
-HALF_LENGTH = (WIDTH - 2 * WALL - 3 * AXIAL_CLR - 2 * CAP_T - 2 * CAM_T) / 2
+FULL_LENGTH = WIDTH - 2 * WALL - 2 * END_GAP - CAP_T - CAM_T
+HALF_LENGTH = (WIDTH - 2 * WALL - 2 * END_GAP - AXIAL_CLR - 2 * CAP_T - 2 * CAM_T) / 2
 WEEKDAY = Drum(7, FULL_LENGTH, WEEKDAY_FACE)
 MONTH = Drum(12, FULL_LENGTH, MONTH_FACE)
 UNITS = Drum(10, HALF_LENGTH, UNITS_FACE)
@@ -421,7 +422,7 @@ def cap(drum, cap_end="knob"):
     return body - hex_prism(HEX_AF + 2 * HEX_CLR + 2 * MOUTH, -CAP_T - 1, 1 + MOUTH)
 
 
-NECK_LEN = AXIAL_CLR + WALL + KNOB_GAP  # drum end face to the knob
+NECK_LEN = END_GAP + WALL + KNOB_GAP  # drum end face to the knob
 COUNTERBORE = KNOB_W + NECK_LEN + KEY_L + SCREW_BITE - KNOB_SCREW  # the screw head's pocket in the knob
 
 
@@ -488,15 +489,15 @@ class Module:
 
     @cached_property
     def z_lid(self):  # the lid's inside face
-        return -self.inner_half
+        return -(self.radius + CLR_BACK)
 
     @cached_property
     def x_left(self):  # inside face of the left wall
-        return min(min(p.span(-CAP_T, p.drum.end)) for p in self.drums) - AXIAL_CLR
+        return min(min(p.span(-CAP_T, p.drum.end)) for p in self.drums) - END_GAP
 
     @cached_property
     def x_right(self):
-        return max(max(p.span(-CAP_T, p.drum.end)) for p in self.drums) + AXIAL_CLR
+        return max(max(p.span(-CAP_T, p.drum.end)) for p in self.drums) + END_GAP
 
     @cached_property
     def x_mid(self):
@@ -540,12 +541,9 @@ class Module:
 
     @cached_property
     def lid_bosses(self):
-        """(x, y) of the lid screws, in short bosses standing off the top and bottom walls in the
-        back corners, where the drum's sweep leaves room."""
+        """(x, y) of the lid screws, in short bosses in the four back corners beyond the drum's ends."""
         y = self.inner_half - LID_BOSS_D / 2
-        near = (self.inner_half - LID_BOSS_D, self.z_lid + LID_BOSS_H)  # a boss's corner nearest the axle
-        assert sqrt(near[0] ** 2 + near[1] ** 2) > self.radius + 1, f"{self.name}: lid bosses would touch the drum"
-        return [(self.x_mid + sx * LID_BOSS_X, sy * y) for sx in (-1, 1) for sy in (-1, 1)]
+        return [(x, sy * y) for x in (self.x_left + BOSS_W / 2, self.x_right - BOSS_W / 2) for sy in (-1, 1)]
 
     @cached_property
     def keyholes(self):
@@ -626,17 +624,25 @@ class Layout:
 
     @cached_property
     def joints(self):
-        """(x, z) of the screws joining each pair of rows, in calendar coordinates: near both
-        sides, one pair just behind the front plate and one just in front of the shallowest
-        row's lid."""
+        """(x, z) of the screws joining each pair of rows, in calendar coordinates: in the corners
+        beyond the drums' ends, one pair just behind the front plate and one just in front of the
+        shallowest row's lid bosses and their chins."""
         z_front = -FRONT_T - BOSS_R + 0.5
-        z_back = max(-m.front_out + m.z_lid for m in self.rows) + BOSS_R + 1
+        z_back = max(-m.front_out + m.z_lid for m in self.rows) + LID_BOSS_H + LID_BOSS_D + BOSS_R + 2
         return [(WIDTH / 2 + sx * JOINT_X, z) for sx in (-1, 1) for z in (z_front, z_back)]
 
     def joints_in(self, i):
         """The joints in row i's coordinates: (x, z)."""
         m = self.rows[i]
         return [(x - WIDTH / 2 + m.x_mid, z + m.front_out) for x, z in self.joints]
+
+
+def corner_prism(m, x, points):
+    """A boss's (y, z) outline, extruded across the corner beyond the drum's end that holds x,
+    from just inside the side wall to the drum's end less a clearance."""
+    if x < m.x_mid:
+        return yz_prism(points, m.x_left - 0.5, BOSS_W + 0.5)
+    return yz_prism(points, m.x_right - BOSS_W, BOSS_W + 0.5)
 
 
 def housing(layout, i, language=None):
@@ -656,7 +662,7 @@ def housing(layout, i, language=None):
         s = 1 if y > 0 else -1
         w = s * m.inner_half  # the wall's inside face
         chin = [(w + s * 0.5, m.z_lid), (w - s * d, m.z_lid), (w - s * d, m.z_lid + LID_BOSS_H), (w + s * 0.5, m.z_lid + LID_BOSS_H + d + 0.5)]
-        shell += yz_prism(chin, x - BOSS_R, 2 * BOSS_R) - column(x, y, m.z_lid - 1, LID_BOSS_H - 1, SCREW_PILOT / 2)
+        shell += corner_prism(m, x, chin) - column(x, y, m.z_lid - 1, LID_BOSS_H - 1, SCREW_PILOT / 2)
     # The joints: holes in the top wall for screws driven up from inside this row, and bosses in
     # the bottom wall for those of the row below.
     bottom = -m.outer_h / 2
@@ -665,12 +671,8 @@ def housing(layout, i, language=None):
         # +Z) that runs back into the wall; the front ones' chins end in the front plate.
         w, h, r = -m.inner_half, JOINT_BOSS_H, BOSS_R
         boss = [(w - 0.5, z - r), (w + h, z - r), (w + h, z + r), (w - 0.5, z + r + h + 0.5)]
-        # Its corners and its chin's middle, and a screw head in the corner above, stay clear of
-        # the drum's sweep.
-        for py, pz in boss[1:3] + [(w + h / 2, z + r + h / 2), (m.inner_half - 2.5, abs(z) - SCREW_HEAD / 2)]:
-            assert sqrt(py ** 2 + pz ** 2) > m.radius + 1, f"{m.name}: a joint would touch the drum"
         if i > 0:
-            post = yz_prism(boss, x - r, 2 * r) & slab(x - r - 1, x + r + 1, bottom - 1, 0, z_back, m.front_in + 1)
+            post = corner_prism(m, x, boss) & slab(m.x_left - WALL, m.x_right + WALL, bottom - 1, 0, z_back, m.front_in + 1)
             shell += post - y_cylinder(SCREW_PILOT / 2, bottom - 1, WALL + h, x=x, z=z)
         if i < len(layout.rows) - 1:
             shell -= y_cylinder(SCREW_CLEAR / 2, m.outer_h / 2 - WALL - 1, WALL + 2, x=x, z=z)
