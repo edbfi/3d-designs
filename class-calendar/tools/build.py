@@ -38,8 +38,9 @@ LANGUAGES = {"da": "danish", "en": "english"}
 PRODUCTS = ["mechanism", *LANGUAGES.values()]
 PALETTE = [design.WHITE, design.CHARCOAL] + [bg for bg, _ in design.WEEKDAY_COLOURS]
 # Weekday tile plates, grouped by lettering colour: at most three background colours and one
-# lettering colour each, so every plate fits a four-slot AMS lite.
-WEEKDAY_PLATES = [[0, 2, 4], [1, 3, 6], [5]]
+# lettering colour each, so every plate fits a four-slot AMS lite. Two long tiles fill an A1
+# mini's plate.
+WEEKDAY_PLATES = {"a1-mini": [[0, 2], [4, 5], [1, 3], [6]], "a2l": [[0, 2, 4], [1, 3, 6], [5]]}
 
 
 class Project(bambu.Project):
@@ -73,31 +74,29 @@ def tiles(p, language):
 def plate_groups(layout, product, printer):
     """[(plate name, object label, solids)], in plate order. A plate that overflows the bed is
     split by the packer into "<name> 1 of n" and so on."""
-    mods = layout.mods
+    month, date, weekday = layout.rows
     if product != "mechanism":
         language = next(lang for lang, name in LANGUAGES.items() if name == product)
-        groups = [("Header", "Header", design.header_prints(layout, language))]
-        week = tiles(mods["weekday"].drums[0], language)
-        for i, days in enumerate(WEEKDAY_PLATES, start=1):
-            groups += [(f"Weekday tiles {i} of {len(WEEKDAY_PLATES)}", *week[d]) for d in days]
-        units = tiles(mods["date"].drums[1], language)
-        months = tiles(mods["month"].drums[0], language)
+        groups = [(name, name, solids) for name, solids in design.label_prints(layout, language).items()]
+        week = tiles(weekday.drums[0], language)
+        plates = WEEKDAY_PLATES[printer]
+        for i, days in enumerate(plates, start=1):
+            groups += [(f"Weekday tiles {i} of {len(plates)}", *week[d]) for d in days]
+        units = tiles(date.drums[1], language)
+        months = tiles(month.drums[0], language)
         return groups + [("Date and month tiles", label, solids) for label, solids in units + months]
     parts = design.prints(layout)
     groups = [("Fit test (print first)", name, solids) for name, solids in design.fit_test().items()]
-    drum_modules = [mods[k] for k in ("weekday", "date", "month")]
-    for kind in ("housing", "lid", "spacer"):
-        groups += [(f"{kind.capitalize()}s", f"{m.name} {kind}", parts[f"{m.name} {kind}"]) for m in drum_modules]
-    drums = [p for m in drum_modules for p in m.drums]
+    groups += [("Month housing", "Month housing", parts["Month housing"])]
+    groups += [("Lids", f"{m.name} lid", parts[f"{m.name} lid"]) for m in layout.rows]
+    drums = [p for m in layout.rows for p in m.drums]
     groups += [("Drums", f"{p.name} drum", parts[f"{p.name} drum"]) for p in drums]
-    groups += [("Drums", f"{p.name} cap", parts[f"{p.name} cap"]) for p in drums]
-    groups += [("Drums", f"{m.name} axle", parts[f"{m.name} axle"]) for m in drum_modules]
-    pieces = design.panel_pieces(layout, split=printer == "a1-mini")
-    groups += [("Back panel and fins", name, solids) for name, solids in pieces.items()]
-    groups += [("Back panel and fins", "Stand fin", parts["Stand fin"]) for _ in range(2)]
+    groups += [("Caps, knobs and foot", f"{p.name} cap", parts[f"{p.name} cap"]) for p in drums]
+    knobs = sum(1 + (p.cap_end == "knob") for p in drums)
+    groups += [("Caps, knobs and foot", "Knob", parts["Knob"]) for _ in range(knobs)]
+    groups += [("Caps, knobs and foot", name, parts[name]) for name in ("Date coupler", "Foot")]
     # The tens tiles are blank, 1, 2 and 3 in every language.
-    tens = mods["date"].drums[0]
-    return groups + [("Tens tiles", label, solids) for label, solids in tiles(tens, "da")]
+    return groups + [("Tens tiles", label, solids) for label, solids in tiles(date.drums[0], "da")]
 
 
 def make_project(layout, product, printer, build):
@@ -154,23 +153,40 @@ def as_data(project):
     return project.product, project.printer, project.filaments, plates
 
 
-def check_stand(layout):
-    """The fins swing from folded to square without touching the panel, its bumpers or its
-    ears, and their tails stop them there: a little further, they run into the panel."""
-    panel = design.panel(layout)
-    for x, d in layout.fins:
-        for angle in range(0, 91, 10):
-            clash = (design.fin(x, d, angle) & panel).volume
-            if clash > 1e-3:
-                raise RuntimeError(f"stand fin at x = {x:.0f} hits the panel at {angle} degrees ({clash:.2f} mm3)")
-        if (design.fin(x, d, 95) & panel).volume < 1:
-            raise RuntimeError(f"stand fin at x = {x:.0f} doesn't stop at 90 degrees")
+def check_foot(layout):
+    """The foot swings from folded to square without touching the bottom row's housing or lid,
+    and its tail stops it there: a little further, it runs into the lid."""
+    row = [design.housing(layout, 0)[0], design.lid(layout, 0)]
+    for angle in range(0, 91, 10):
+        clash = sum((design.foot(layout, angle) & part).volume for part in row)
+        if clash > 1e-3:
+            raise RuntimeError(f"the foot hits the bottom row at {angle} degrees ({clash:.2f} mm3)")
+    if (design.foot(layout, 95) & row[1]).volume < 1:
+        raise RuntimeError("the foot doesn't stop at 90 degrees")
+
+
+def check_insertion(layout):
+    """Each row's drum, with its knobs on, drops into its housing from behind: nothing of the
+    housing stands in the drum's path or its sweep."""
+    for i, m in enumerate(layout.rows):
+        x0 = min(min(p.span(-design.CAP_T, p.drum.end)) for p in m.drums)
+        x1 = max(max(p.span(-design.CAP_T, p.drum.end)) for p in m.drums)
+        r, n = m.radius, design.NECK_D / 2
+        z_back = m.front_out - layout.depth
+        path = design.x_cylinder(r, x0, x1 - x0) + design.slab(x0, x1, -r, r, z_back - 1, 0)
+        # The knobs' necks cross the gaps and pass down the slots in the side walls.
+        wall0, wall1 = m.x_left - design.WALL - 1, m.x_right + design.WALL + 1
+        path += design.x_cylinder(n, wall0, wall1 - wall0) + design.slab(wall0, wall1, -n, n, z_back - 1, 0)
+        clash = (design.housing(layout, i)[0] & path).volume
+        if clash > 1e-3:
+            raise RuntimeError(f"{m.name}: the housing stands in the drum's path ({clash:.2f} mm3)")
 
 
 def project_in_child(product, printer, build):
-    layout = design.Layout(design.modules())
+    layout = design.Layout(tuple(design.modules()))
     if product == "mechanism":
-        check_stand(layout)
+        check_foot(layout)
+        check_insertion(layout)
     return as_data(make_project(layout, product, printer, build))
 
 
