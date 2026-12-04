@@ -345,7 +345,8 @@ def tile(p, k, language):
         return [finish(body, f"{name} tile", background)]
     profile = text_profile(word, p.size[language], p.sample[language])
     width = profile.bounding_box().size.X
-    room = drum.visible[1] - drum.visible[0] - 2 * TEXT_MARGIN
+    # The same room `modules()` sized the lettering for: a margin at each end, or the digit's own at the cap end.
+    room = drum.visible[1] - drum.visible[0] - (TEXT_MARGIN + DIGIT_MARGIN if p.align == "cap" else 2 * TEXT_MARGIN)
     assert width <= room, f"{word!r} is {width:.1f} mm wide; the window holds {room:.1f} mm"
     # Where the word's centre sits along the core, in drum coordinates; then measured along the
     # module's X from the tile's centre, which is how the tile is placed.
@@ -554,8 +555,8 @@ class Module:
         return [(self.x_mid - KEYHOLE_X, y), (self.x_mid + KEYHOLE_X, y)]
 
     @cached_property
-    def pivot(self):
-        """(y, z) of the foot's pivot, in a row whose back is at z_back: see `foot`."""
+    def pivot_y(self):
+        """Height of the foot's pivot (its z is FOOT_T / 2 in front of the row's back): see `foot`."""
         return -self.outer_h / 2 + FOOT_LIFT + FOOT_T / 2
 
 
@@ -669,11 +670,11 @@ def housing(layout, i, language=None):
     for x, z in layout.joints_in(i):
         # A boss stands up off the bottom wall, with a 45 degree chin below it as printed (toward
         # +Z) that runs back into the wall; the front ones' chins end in the front plate.
-        w, h, r = -m.inner_half, JOINT_BOSS_H, BOSS_R
-        boss = [(w - 0.5, z - r), (w + h, z - r), (w + h, z + r), (w - 0.5, z + r + h + 0.5)]
+        wall_in, boss_h, r = -m.inner_half, JOINT_BOSS_H, BOSS_R
+        boss = [(wall_in - 0.5, z - r), (wall_in + boss_h, z - r), (wall_in + boss_h, z + r), (wall_in - 0.5, z + r + boss_h + 0.5)]
         if i > 0:
             post = corner_prism(m, x, boss) & slab(m.x_left - WALL, m.x_right + WALL, bottom - 1, 0, z_back, m.front_in + 1)
-            shell += post - y_cylinder(SCREW_PILOT / 2, bottom - 1, WALL + h, x=x, z=z)
+            shell += post - y_cylinder(SCREW_PILOT / 2, bottom - 1, WALL + boss_h, x=x, z=z)
         if i < len(layout.rows) - 1:
             shell -= y_cylinder(SCREW_CLEAR / 2, m.outer_h / 2 - WALL - 1, WALL + 2, x=x, z=z)
     # Windows, with a 45 degree chamfer that opens toward the viewer.
@@ -692,7 +693,7 @@ def housing(layout, i, language=None):
     if m.foot:
         # The foot folds into the rim behind the lid: open the bottom wall there so it can swing
         # out, and drill the side walls for its pivot screws.
-        y_p, z_p = m.pivot, z_back + FOOT_T / 2
+        y_p, z_p = m.pivot_y, z_back + FOOT_T / 2
         shell -= slab(m.x_left, m.x_right, bottom - 1, bottom + WALL + INNER_R + 1, z_back - 1, m.z_lid - LID_T)
         for x0 in (m.x_left - WALL - 1, m.x_right - 1):
             shell -= x_cylinder(SCREW_CLEAR / 2, x0, WALL + 2, y=y_p, z=z_p)
@@ -760,7 +761,7 @@ def foot(layout, angle=0.0):
     below the pivot meets the lid, which stops it there."""
     m = layout.rows[0]
     z_back = m.front_out - layout.depth
-    y_p, z_p = m.pivot, z_back + FOOT_T / 2
+    y_p, z_p = m.pivot_y, z_back + FOOT_T / 2
     tail = (m.z_lid - LID_T) - z_p  # pivot to the lid's back face
     x0, x1 = m.x_left + FOOT_CLR, m.x_right - FOOT_CLR
     body = slab(x0, x1, 0, FOOT_H, -FOOT_T / 2, FOOT_T / 2)
@@ -877,7 +878,7 @@ if __name__ == "__main__":
     from cad import model
 
     layout = Layout(tuple(modules()))
-    print(f"calendar {WIDTH:.1f} x {layout.height:.1f} x {layout.depth:.1f} mm")
+    print(f"calendar {WIDTH:.1f} ({WIDTH + 2 * (KNOB_GAP + KNOB_W):.1f} with the knobs) x {layout.height:.1f} x {layout.depth:.1f} mm")
     for m in layout.rows:
         for p in m.drums:
             print(f"  {p.name}: radius {p.drum.radius:.1f}, font {p.size}")
