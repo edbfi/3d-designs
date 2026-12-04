@@ -1,6 +1,6 @@
 """Class calendar: "I dag er / mandag / den / 30. / november" on drums stacked in one slim column.
 
-Three rows screw together into a column: the weekday, the date (its two digits on one axle) and
+Three rows slide together into a column: the weekday, the date (its two digits on one axle) and
 the month. Each drum is a prism whose flat faces carry slide-in tiles, printed face down with
 their word inlaid flush in a second colour. Knobs outside the side walls turn the drums: a
 knob's stub passes through a slot in the wall into a hex socket in the drum's hub; a collar on
@@ -168,7 +168,7 @@ FOOT_CLR = 0.5  # foot to the side walls, per side
 FOOT_INSET = 0.5  # the folded foot sits this far inside the back, so its pivot holes stay closed at the back edge
 PIVOT_IN = 1.5  # the foot's moulded pivot pins reach this far into the side walls: they snap in as the walls give
 PIVOT_CLR = 0.15  # pin in its hole, per side
-FOOT_LIFT = 5.0  # the opened foot's underside above the table: it catches the column soon if it tips back, and its pivot holes stay clear of the rounded corner
+FOOT_LIFT = 6.0  # the opened foot's underside above the table: it catches the column soon if it tips back, and it swings clear of the bottom wall
 TAIL_RELIEF = 0.5  # the tail's lid-side half is this much shorter, so it swings clear of the lid
 
 
@@ -736,11 +736,10 @@ def housing(layout, i, language=None):
         shell -= yz_prism([(-half, z_back - 1), (half, z_back - 1), (half, 0), (-half, 0)], x0, WALL + 2)
         shell -= x_cylinder(half, x0, WALL + 2)
     if m.foot:
-        # The foot folds into the rim behind the lid: open the bottom wall there so it can swing
-        # out. Its pins snap into holes in the side walls, over a 45 degree lead-in from the back
-        # edge as the walls give.
+        # The foot folds into the rim behind the lid, its pivot high enough that it swings clear
+        # of the bottom wall. Its pins snap into holes in the side walls, over a 45 degree lead-in
+        # from the back edge as the walls give.
         y_p, z_p = m.pivot_y, z_back + FOOT_INSET + FOOT_T / 2
-        shell -= slab(m.x_left, m.x_right, bottom - 1, bottom + WALL + INNER_R + 1, z_back - 1, m.z_lid - LID_T)
         hole = FOOT_T / 2 + PIVOT_CLR
         for xw, d in ((m.x_left, -1), (m.x_right, 1)):
             depth = PIVOT_IN + 0.3

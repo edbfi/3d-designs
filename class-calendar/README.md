@@ -29,7 +29,7 @@ Every file uses Bambu PLA Basic, the stock 0.20 mm Standard profile and the text
 - **Mechanism:** charcoal for the month row's housing, the lids, drums, caps, coupler and foot, warm white for the knobs. It also holds the tens tiles, which are the same in every language. Plate 1 is the [fit test](#fit-test).
 - **Language:** the weekday and date rows' housings, with "I dag er" and "den" (or "Today is") inlaid in warm white, and the weekday, units and month tiles. No plate uses more than four filaments, so each one fits an AMS lite. The weekday tiles are spread over several plates for that reason, grouped by lettering colour.
 
-The springs, the click tongues and the lid latches, bend only a little, so PLA keeps them springy.
+The springs (the click tongues and the lid latches) bend only a little, so PLA keeps them springy.
 
 ## Fit test
 

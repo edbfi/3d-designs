@@ -32,10 +32,10 @@
    {
     "plate": 2,
     "name": "Month housing",
-    "minutes": 272,
+    "minutes": 277,
     "purge_g": 0.0,
     "grams": {
-     "2": 186.6
+     "2": 189.8
     },
     "colour_changes": 0,
     "objects": [
@@ -255,7 +255,7 @@
    {
     "plate": 17,
     "name": "Tens tiles 2 of 2",
-    "minutes": 44,
+    "minutes": 45,
     "purge_g": 1.3,
     "grams": {
      "1": 18.7,
@@ -748,10 +748,10 @@
    {
     "plate": 2,
     "name": "Month housing",
-    "minutes": 277,
+    "minutes": 279,
     "purge_g": 0.0,
     "grams": {
-     "2": 186.5
+     "2": 189.7
     },
     "colour_changes": 0,
     "objects": [
@@ -791,7 +791,7 @@
    {
     "plate": 5,
     "name": "Drums",
-    "minutes": 816,
+    "minutes": 815,
     "purge_g": 0.0,
     "grams": {
      "2": 433.7
