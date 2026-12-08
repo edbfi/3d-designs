@@ -5,13 +5,13 @@ A turn-and-click calendar for a classroom, read top to bottom: "I dag er / manda
 ![The calendar standing on its foot](docs/images/calendar.png)
 
 - **One slim column:** three rows that slide together. The weekday is on top with "I dag er" above it, then the date with "den" above it, then the month.
-- **Drums with tiles:** each row has a drum behind a window. Each drum is a prism whose faces carry slide-in tiles, each with its word inlaid flush in a second colour. Each weekday has its own colour: Monday green, Tuesday purple, Wednesday orange, Thursday blue, Friday yellow, Saturday pink and Sunday red, lettered in white or charcoal, whichever reads better on it.
+- **Drums with tiles:** each row has a drum behind a window. Each drum is a prism whose faces carry slide-in tiles in warm white, each with its word inlaid flush in charcoal.
 - **Knobs:** the weekday and month have a knob on each side, so a child can turn from either side. The date's two digits are two drums, each with its own knob: the left knob turns the left digit. The tens show blank, 1, 2 or 3, so the 5th reads "5.", not "05.".
 - **Wall or table:** two keyholes in the back hang it on a wall. A foot folds out of the back of the bottom row and locks square, so the column stands on a table and a push on a knob can't tip it over. On the wall, the foot folds flat into the back.
 
 ## What you need
 
-- The mechanism file and one language file for your printer (below), and PLA in warm white, charcoal and the seven weekday colours.
+- The mechanism file and one language file for your printer (below), and PLA in warm white and charcoal.
 - No screws: it is all PLA, and the parts slide, snap and click together. A small flat screwdriver helps to open a lid again.
 - To hang it: two wall screws with heads up to 9 mm across and shanks up to 4 mm, standing 22 to 24 mm out of the wall: the heads go through the keyholes in the top row's lid and rest inside the row, just in front of it.
 
@@ -27,7 +27,7 @@ Download the mechanism and one language for your printer and open them in Bambu 
 Every file uses Bambu PLA Basic, the stock 0.20 mm Standard profile and the textured PEI plate. Nothing needs supports, and every part fits the A1 mini's bed whole.
 
 - **Mechanism:** charcoal for the month row's housing, the lids, drums, caps, coupler and foot, warm white for the knobs. It also holds the tens tiles, which are the same in every language. Plate 1 is the [fit test](#fit-test).
-- **Language:** the weekday and date rows' housings, with "I dag er" and "den" (or "Today is") inlaid in warm white, and the weekday, units and month tiles. No plate uses more than four filaments, so each one fits an AMS lite. The weekday tiles are spread over several plates for that reason, grouped by lettering colour.
+- **Language:** the weekday and date rows' housings, with "I dag er" and "den" (or "Today is") inlaid in warm white, and the weekday, units and month tiles. No plate needs more than the two colours.
 
 The springs (the click tongues and the lid latches) bend only a little, so PLA keeps them springy.
 

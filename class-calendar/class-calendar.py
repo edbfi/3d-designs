@@ -26,20 +26,10 @@ import build123d as bd
 HERE = Path(__file__).resolve().parent
 FONT = HERE / "fonts" / "AtkinsonHyperlegible-Bold.ttf"
 
-# Colours (sRGB). One warm white and one charcoal spool serve the housings, drums, knobs and all
-# the lettering; the weekday tiles add their seven colours.
-WHITE = "#ECE8E1"  # warm white: knobs, the housings' lettering, date and month tiles
-CHARCOAL = "#3A3D42"  # housings, lids, drums, caps, foot, dark lettering
-WEEKDAY_COLOURS = [  # one colour per weekday, each with whichever lettering contrasts more on it
-    ("#2E9E4F", CHARCOAL),  # Monday: green
-    ("#7B4FA6", WHITE),  # Tuesday: purple
-    ("#F07D1A", CHARCOAL),  # Wednesday: orange
-    ("#2F6DB5", WHITE),  # Thursday: blue
-    ("#F4D21F", CHARCOAL),  # Friday: yellow
-    ("#E86FA0", CHARCOAL),  # Saturday: pink
-    ("#D23A33", WHITE),  # Sunday: red
-]
-PLAIN = (WHITE, CHARCOAL)  # date and month tiles
+# Colours (sRGB). One warm white and one charcoal spool serve every part and all the lettering.
+WHITE = "#ECE8E1"  # warm white: knobs, the housings' lettering, tiles
+CHARCOAL = "#3A3D42"  # housings, lids, drums, caps, foot, the tiles' lettering
+PLAIN = (WHITE, CHARCOAL)  # every tile: warm white, lettered in charcoal
 
 LANGUAGES = ("da", "en")
 HEADER = {"da": "I dag er", "en": "Today is"}  # above the weekday
@@ -588,7 +578,7 @@ def modules():
     def fit(words, face, room):
         return text_size(words, face - WINDOW_H_CLR - 2 * TEXT_V_MARGIN, room)
 
-    week_faces = {lang: [(w, *c) for w, c in zip(WEEKDAYS[lang], WEEKDAY_COLOURS)] for lang in LANGUAGES}
+    week_faces = {lang: [(w, *PLAIN) for w in WEEKDAYS[lang]] for lang in LANGUAGES}
     week_size = {lang: fit(WEEKDAYS[lang], WEEKDAY_FACE, room_full) for lang in LANGUAGES}
     month_faces = {lang: [(w, *PLAIN) for w in MONTHS[lang]] for lang in LANGUAGES}
     month_size = {lang: fit(MONTHS[lang], MONTH_FACE, room_full) for lang in LANGUAGES}
