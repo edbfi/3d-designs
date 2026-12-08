@@ -36,11 +36,7 @@ PRINTERS = ["a1-mini", "a2l"]
 # takes at most 36 plates in a project, and a set needs the mechanism and one language.
 LANGUAGES = {"da": "danish", "en": "english"}
 PRODUCTS = ["mechanism", *LANGUAGES.values()]
-PALETTE = [design.WHITE, design.CHARCOAL] + [bg for bg, _ in design.WEEKDAY_COLOURS]
-# Weekday tile plates, grouped by lettering colour: at most three background colours and one
-# lettering colour each, so every plate fits a four-slot AMS lite. Two long tiles fill an A1
-# mini's plate.
-WEEKDAY_PLATES = {"a1-mini": [[0, 2], [4, 5], [1, 3], [6]], "a2l": [[0, 2, 4], [1, 3, 6], [5]]}
+PALETTE = [design.WHITE, design.CHARCOAL]
 
 
 class Project(bambu.Project):
@@ -71,17 +67,14 @@ def tiles(p, language):
     return out
 
 
-def plate_groups(layout, product, printer):
+def plate_groups(layout, product):
     """[(plate name, object label, solids)], in plate order. A plate that overflows the bed is
     split by the packer into "<name> 1 of n" and so on."""
     month, date, weekday = layout.rows
     if product != "mechanism":
         language = next(lang for lang, name in LANGUAGES.items() if name == product)
         groups = [(name, name, solids) for name, solids in design.label_prints(layout, language).items()]
-        week = tiles(weekday.drums[0], language)
-        plates = WEEKDAY_PLATES[printer]
-        for i, days in enumerate(plates, start=1):
-            groups += [(f"Weekday tiles {i} of {len(plates)}", *week[d]) for d in days]
+        groups += [("Weekday tiles", label, solids) for label, solids in tiles(weekday.drums[0], language)]
         units = tiles(date.drums[1], language)
         months = tiles(month.drums[0], language)
         return groups + [("Date and month tiles", label, solids) for label, solids in units + months]
@@ -102,7 +95,7 @@ def plate_groups(layout, product, printer):
 def make_project(layout, product, printer, build):
     meshes = build / "stl" / f"{product}-{printer}"
     meshes.mkdir(parents=True, exist_ok=True)
-    groups = plate_groups(layout, product, printer)
+    groups = plate_groups(layout, product)
 
     def part(item):
         index, solid = item
@@ -120,8 +113,7 @@ def make_project(layout, product, printer, build):
         filaments = {p.filament for g in members for p in g.parts}
         if len(filaments) > 4:
             raise RuntimeError(f"{product}-{printer}: plate {name!r} needs {len(filaments)} filaments")
-    palette = PALETTE if product != "mechanism" else PALETTE[:2]
-    return Project(product, printer, palette, [bambu.PlateSpec(name, members) for name, members in plates.items()])
+    return Project(product, printer, PALETTE, [bambu.PlateSpec(name, members) for name, members in plates.items()])
 
 
 def stand_up(path):
