@@ -67,7 +67,7 @@ def tiles(p, language):
     return out
 
 
-def plate_groups(layout, product, printer):
+def plate_groups(layout, product):
     """[(plate name, object label, solids)], in plate order. A plate that overflows the bed is
     split by the packer into "<name> 1 of n" and so on."""
     month, date, weekday = layout.rows
@@ -95,7 +95,7 @@ def plate_groups(layout, product, printer):
 def make_project(layout, product, printer, build):
     meshes = build / "stl" / f"{product}-{printer}"
     meshes.mkdir(parents=True, exist_ok=True)
-    groups = plate_groups(layout, product, printer)
+    groups = plate_groups(layout, product)
 
     def part(item):
         index, solid = item
@@ -113,8 +113,7 @@ def make_project(layout, product, printer, build):
         filaments = {p.filament for g in members for p in g.parts}
         if len(filaments) > 4:
             raise RuntimeError(f"{product}-{printer}: plate {name!r} needs {len(filaments)} filaments")
-    palette = PALETTE
-    return Project(product, printer, palette, [bambu.PlateSpec(name, members) for name, members in plates.items()])
+    return Project(product, printer, PALETTE, [bambu.PlateSpec(name, members) for name, members in plates.items()])
 
 
 def stand_up(path):
