@@ -18,7 +18,7 @@ One home per topic. Read it there, change it there, link to it from anywhere els
 | The pinned build toolchain: OpenSCAD, build123d and Bambu Studio in Docker, shared by every design | [`tools/docker/`](tools/docker) |
 | OpenSCAD for the `openscad` MCP server | [`tools/openscad`](tools/openscad) |
 | Publishing a design's release | [`tools/release.sh`](tools/release.sh) |
-| Agent setup | [`skills-lock.json`](skills-lock.json), [`.claude/settings.json`](.claude/settings.json), [`.mcp.json`](.mcp.json), [`.codex/config.toml`](.codex/config.toml), [`opencode.json`](opencode.json) |
+| Agent setup | [`tools/skills_update.py`](tools/skills_update.py), [`skills-lock.json`](skills-lock.json), [`.claude/settings.json`](.claude/settings.json), [`.mcp.json`](.mcp.json), [`.codex/config.toml`](.codex/config.toml), [`opencode.json`](opencode.json) |
 | Worked examples of all of the above: OpenSCAD with a MakerWorld edition, and build123d | [`streaming-lettering/`](streaming-lettering), [`q6a-fan-stand/`](q6a-fan-stand) |
 
 ## Modelling
@@ -42,6 +42,11 @@ Each design has one source in one toolchain. Never keep the same geometry in two
   from the repo root. Both use the
   [text-to-cad CLI](https://github.com/earthtojake/text-to-cad/blob/main/docs/install.md).
   `cad doctor --check` reports its setup.
+- Preview a stable text-to-cad release with `just skills-update --check` (exit 1 for an
+  available update). Run `just skills-update` in a terminal to review and confirm it.
+  Commit `skills-lock.json` and `.claude/settings.json` together. Refresh the Claude
+  plugin separately and run `just skills-install` after pulling in other worktrees.
+  Save local edits first, as a frozen install overwrites them.
 - The `openscad` server is configured for Claude Code, Codex and OpenCode. Trust the repo in
   Codex to load `.codex/config.toml`. If an agent lacks a tool it needs, say so and keep the
   design's toolchain.

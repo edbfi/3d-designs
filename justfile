@@ -17,6 +17,12 @@ check:
 skills-install:
     DO_NOT_TRACK=1 bunx --bun skills@1.10.1 install --agent codex --frozen-lockfile
 
+# Preview with --check or review and apply the latest stable text-to-cad release
+[no-exit-message]
+[positional-arguments]
+skills-update *args:
+    @python3 tools/skills_update.py "$@"
+
 # Build one design in Docker with an optional --only filter
 [positional-arguments]
 build design only="":
