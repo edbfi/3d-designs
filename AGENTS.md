@@ -36,8 +36,10 @@ Each design has one source in one toolchain. Never keep the same geometry in two
   the `openscad` MCP server.
 - Whichever toolchain made it, check the exported mesh with the `cad` skill. It opens an STL or
   3MF in the CAD Viewer and measures overhangs and print orientations.
-- Claude Code gets the text-to-cad skills from its project plugin. For Codex, restore them from
-  the repo root with `bunx skills install --agent codex --frozen-lockfile`. Both use the
+- Claude Code gets the text-to-cad skills from its project plugin. For Codex, run
+  `just skills-install` or
+  `DO_NOT_TRACK=1 bunx --bun skills@1.10.1 install --agent codex --frozen-lockfile`
+  from the repo root. Both use the
   [text-to-cad CLI](https://github.com/earthtojake/text-to-cad/blob/main/docs/install.md).
   `cad doctor --check` reports its setup.
 - The `openscad` server is configured for Claude Code, Codex and OpenCode. Trust the repo in
@@ -61,6 +63,10 @@ Each design has one source in one toolchain. Never keep the same geometry in two
 
 ## Building
 
+- Run `just` to list optional shortcuts, `just hooks-install` to install Git hooks and
+  `just check` to run the manual prek checks.
+- From the repo root, use `just build <design>` or pass the design's `--only` filter as
+  the second argument, for example `just build do-guti a1-mini`.
 - From the design folder: `../tools/docker/run.sh python3 tools/build.py --jobs 2`.
   Always pass `--jobs 2`: the container is CPU-capped but Python still sees every core.
   `CPUS=2` caps it lower on a fanless board.
