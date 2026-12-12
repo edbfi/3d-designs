@@ -59,3 +59,10 @@ repos:
         entry: sh -ec 'just --list >/dev/null; just --fmt --check'
         files: ^justfile$
         pass_filenames: false
+
+      - id: skills-lock
+        name: Check the Codex skills and Claude marketplace pin
+        language: python
+        entry: python tools/skills_update.py --validate
+        pass_filenames: false
+        always_run: true
