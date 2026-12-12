@@ -81,6 +81,8 @@ def latest(current, commit):
 
     def resolve(name):
         ref = f"refs/tags/{name}"
+        if ref not in tags:
+            raise ValueError(f"Upstream tag {name} not found in {SOURCE}")
         return tags.get(ref + "^{}", tags[ref])
 
     if resolve(current) != commit:

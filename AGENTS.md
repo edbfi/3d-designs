@@ -18,7 +18,7 @@ One home per topic. Read it there, change it there, link to it from anywhere els
 | The pinned build toolchain: OpenSCAD, build123d and Bambu Studio in Docker, shared by every design | [`tools/docker/`](tools/docker) |
 | OpenSCAD for the `openscad` MCP server | [`tools/openscad`](tools/openscad) |
 | Publishing a design's release | [`tools/release.sh`](tools/release.sh) |
-| Agent setup | [`skills-lock.json`](skills-lock.json), [`.claude/settings.json`](.claude/settings.json), [`.mcp.json`](.mcp.json), [`.codex/config.toml`](.codex/config.toml), [`opencode.json`](opencode.json) |
+| Agent setup | [`tools/skills_update.py`](tools/skills_update.py), [`skills-lock.json`](skills-lock.json), [`.claude/settings.json`](.claude/settings.json), [`.mcp.json`](.mcp.json), [`.codex/config.toml`](.codex/config.toml), [`opencode.json`](opencode.json) |
 | Worked examples of all of the above: OpenSCAD with a MakerWorld edition, and build123d | [`streaming-lettering/`](streaming-lettering), [`q6a-fan-stand/`](q6a-fan-stand) |
 
 ## Modelling
