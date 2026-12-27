@@ -1,7 +1,6 @@
 # .pre-commit-config.yaml — pre-commit hooks configuration (prek)
 # Docs: https://prek.j178.dev/configuration/
 # The manual stage is the CI set: CI runs `prek run --all-files --hook-stage manual`.
-# Local hooks need uv on PATH. The first run may download Python and just.
 
 # Install the commit-msg hook too, so `prek install` sets up conventional-pre-commit.
 default_install_hook_types: [pre-commit, commit-msg]
