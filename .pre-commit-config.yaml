@@ -1,6 +1,7 @@
 # .pre-commit-config.yaml — pre-commit hooks configuration (prek)
 # Docs: https://prek.j178.dev/configuration/
 # The manual stage is the CI set: CI runs `prek run --all-files --hook-stage manual`.
+# Local hooks need uv on PATH. The first run may download Python and just.
 
 # Install the commit-msg hook too, so `prek install` sets up conventional-pre-commit.
 default_install_hook_types: [pre-commit, commit-msg]
@@ -54,15 +55,14 @@ repos:
     hooks:
       - id: just-check
         name: Check just recipes and formatting
-        language: python
-        additional_dependencies: [just-bin==1.59.0]
-        entry: sh -ec 'just --list >/dev/null; just --fmt --check'
+        language: system
+        entry: uv run --no-project --python 3.15 --with just-bin==1.59.0 sh -ec 'just --list >/dev/null; just --fmt --check'
         files: ^justfile$
         pass_filenames: false
 
       - id: skills-lock
         name: Check the Codex skills and Claude marketplace pin
-        language: python
-        entry: python tools/skills_update.py --validate
+        language: system
+        entry: uv run --no-project --python 3.15 python tools/skills_update.py --validate
         pass_filenames: false
         always_run: true
