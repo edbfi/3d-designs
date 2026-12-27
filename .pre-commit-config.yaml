@@ -50,8 +50,8 @@ repos:
     hooks:
       - id: privileged-jobs
 
-  # Clear VIRTUAL_ENV so uv cannot select its base interpreter. Use only-managed
-  # because --managed-python conflicts with an inherited UV_PYTHON_PREFERENCE.
+  # Clear active virtualenv and Conda paths so uv cannot use their base interpreters.
+  # Use only-managed because --managed-python conflicts with an inherited UV_PYTHON_PREFERENCE.
   - repo: local
     hooks:
       - id: just-check
@@ -59,6 +59,7 @@ repos:
         language: system
         env: &managed-python
           VIRTUAL_ENV: ""
+          CONDA_PREFIX: ""
           UV_MANAGED_PYTHON: "0"
           UV_NO_MANAGED_PYTHON: "0"
           UV_PYTHON_PREFERENCE: only-managed
