@@ -46,22 +46,30 @@ repos:
 
   # Shared edbfi CI policy hooks
   - repo: https://github.com/edbfi/edbfi-ci
-    rev: d07ccc13141d4aee4fa28546f4328f4e48d5363b  # frozen: v0.1.0
+    rev: 92cafe1bbed1ae6dccb70188c33a0dfa5d776b1c  # frozen: v0.2.0
     hooks:
       - id: privileged-jobs
 
+  # Clear VIRTUAL_ENV so uv cannot select its base interpreter. Use only-managed
+  # because --managed-python conflicts with an inherited UV_PYTHON_PREFERENCE.
   - repo: local
     hooks:
       - id: just-check
         name: Check just recipes and formatting
         language: system
-        entry: uv run --no-project --python 3.15 --with just-bin==1.59.0 sh -ec 'just --list >/dev/null; just --fmt --check'
+        env: &managed-python
+          VIRTUAL_ENV: ""
+          UV_MANAGED_PYTHON: "0"
+          UV_NO_MANAGED_PYTHON: "0"
+          UV_PYTHON_PREFERENCE: only-managed
+        entry: uv run --isolated --no-project --python 3.15 --with just-bin==1.59.0 sh -ec 'just --list >/dev/null; just --fmt --check'
         files: ^justfile$
         pass_filenames: false
 
       - id: skills-lock
         name: Check the Codex skills and Claude marketplace pin
         language: system
-        entry: uv run --no-project --python 3.15 python tools/skills_update.py --validate
+        env: *managed-python
+        entry: uv run --isolated --no-project --python 3.15 python tools/skills_update.py --validate
         pass_filenames: false
         always_run: true
