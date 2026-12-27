@@ -69,7 +69,8 @@ Each design has one source in one toolchain. Never keep the same geometry in two
 ## Building
 
 - Run `just` to list optional shortcuts, `just hooks-install` to install Git hooks and
-  `just check` to run the manual prek checks.
+  `just check` to run the manual prek checks. Both the Git hooks and manual checks
+  need `uv` on your `PATH`. The first run may download Python and just.
 - From the repo root, use `just build <design>` or pass the design's `--only` filter as
   the second argument, for example `just build do-guti a1-mini`.
 - From the design folder: `../tools/docker/run.sh python3 tools/build.py --jobs 2`.

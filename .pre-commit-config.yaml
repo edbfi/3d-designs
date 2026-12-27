@@ -54,15 +54,14 @@ repos:
     hooks:
       - id: just-check
         name: Check just recipes and formatting
-        language: python
-        additional_dependencies: [just-bin==1.59.0]
-        entry: sh -ec 'just --list >/dev/null; just --fmt --check'
+        language: system
+        entry: uv run --no-project --python 3.15 --with just-bin==1.59.0 sh -ec 'just --list >/dev/null; just --fmt --check'
         files: ^justfile$
         pass_filenames: false
 
       - id: skills-lock
         name: Check the Codex skills and Claude marketplace pin
-        language: python
-        entry: python tools/skills_update.py --validate
+        language: system
+        entry: uv run --no-project --python 3.15 python tools/skills_update.py --validate
         pass_filenames: false
         always_run: true
